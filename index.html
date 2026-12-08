@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no" />
   <meta name="theme-color" content="#c9ddff" />
-  <title>節奏星球 RHYTHM POP V13.1｜雙人對戰・FEVER 修正版</title>
+  <title>節奏星球 RHYTHM POP V13.3｜雙人對戰・清晰版</title>
   <style>
     :root{color-scheme:dark;--bg:#090c16;--surface:#131929;--surface-2:#1a2235;--line:#2c3550;--muted:#8793ac;--text:#f1f4ff;--aqua:#55e7da;--pink:#ff759e;--gold:#ffc775;--blue:#91a9ff;--shadow:0 18px 70px #0005}
     *{box-sizing:border-box}body{margin:0;font-family:Inter,"Noto Sans TC","Microsoft JhengHei",system-ui,-apple-system,sans-serif;background:radial-gradient(ellipse at 23% -15%,#173444 0,transparent 39%),radial-gradient(ellipse at 100% 20%,#28203a 0,transparent 42%),var(--bg);color:var(--text);min-height:100vh;letter-spacing:.015em}
@@ -1003,6 +1003,213 @@ body:not(.board-mode) .cta-row .secondary{min-width:37px}
  body:not(.board-mode) .rp-advanced-trigger{min-height:25px;margin-top:2px}
  body:not(.board-mode) .cta-row .cta,body:not(.board-mode) .cta-row .secondary{min-height:32px!important;font-size:12px!important}
 }
+
+/* === V13.3 MKL display-density revision: larger print, less unused panel space. === */
+/* The single-screen control layout deliberately keeps the V13.2 game engine and button IDs. */
+@media (min-width:761px) {
+  body:not(.board-mode) .layout{
+    grid-template-columns:minmax(0,1fr) clamp(348px,30vw,465px)!important;
+    column-gap:10px!important;
+  }
+  body:not(.board-mode) .side{
+    display:flex!important;flex-direction:column!important;
+    grid-template-columns:1fr!important;gap:7px!important;overflow:hidden!important;
+  }
+  body:not(.board-mode) .side-tabs{
+    display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    flex:0 0 49px!important;min-height:49px!important;height:49px!important;
+    gap:5px!important;margin:0!important;
+  }
+  body:not(.board-mode) .side-tabs button{
+    min-height:44px!important;padding:5px 3px!important;font-size:clamp(13px,1.03vw,17px)!important;
+    font-weight:950;line-height:1.15;border:1px solid #beccea;border-radius:10px;
+    background:#eaf1ff;color:#405b8a;touch-action:manipulation;
+  }
+  body:not(.board-mode) .side-tabs button[aria-selected=true]{
+    background:#315d9c!important;color:white!important;border-color:#315d9c!important;
+    box-shadow:inset 0 -2px 0 #173761;
+  }
+  body:not(.board-mode) .side-column{
+    flex:1 1 auto!important;min-height:0!important;height:auto!important;overflow:hidden!important;gap:8px!important;
+  }
+  body:not(.board-mode) .side[data-active-tab=setup]>.extras-column,
+  body:not(.board-mode) .side[data-active-tab=ranks]>.control-column,
+  body:not(.board-mode) .side[data-active-tab=missions]>.control-column{
+    display:none!important;
+  }
+  body:not(.board-mode) .side[data-active-tab=ranks]>.extras-column,
+  body:not(.board-mode) .side[data-active-tab=missions]>.extras-column{
+    display:flex!important;
+  }
+  body:not(.board-mode) .side[data-active-tab=ranks] .rank-panel{display:flex!important;flex:1 1 auto!important}
+  body:not(.board-mode) .side[data-active-tab=missions] .rank-panel{display:none!important}
+  body:not(.board-mode) .side[data-active-tab=missions] .v11-missions-panel{display:block!important;flex:1 1 auto!important}
+  body:not(.board-mode) .side .panel{
+    padding:clamp(11px,1.5vh,17px) clamp(12px,1.1vw,19px)!important;
+    border-radius:14px!important;
+  }
+  body:not(.board-mode) .control-column>.panel:nth-child(2){flex:0 0 auto!important;overflow:visible!important}
+  body:not(.board-mode) .side .section-title{font-size:clamp(16px,1.06vw,20px)!important;line-height:1.25!important;margin-bottom:clamp(7px,1vh,11px)!important}
+  body:not(.board-mode) .side .num{font-size:clamp(11px,.72vw,13px)!important;padding:4px 6px!important}
+  body:not(.board-mode) .vs-picker{margin:4px 0 8px!important;padding:8px 9px!important}
+  body:not(.board-mode) .vs-picker-label{font-size:clamp(13px,.85vw,16px)!important;margin-bottom:5px!important}
+  body:not(.board-mode) .vs-mode-btn{font-size:clamp(14px,.9vw,17px)!important;min-height:46px!important;line-height:1.1!important}
+  body:not(.board-mode) .vs-player-setup{gap:8px!important;margin-top:8px!important}
+  body:not(.board-mode) .vs-player-setup label{font-size:clamp(12px,.8vw,15px)!important;font-weight:800}
+  body:not(.board-mode) .vs-player-setup input{font-size:clamp(14px,.9vw,17px)!important;min-height:40px!important;padding:7px 10px!important}
+  body:not(.board-mode) .drop{min-height:61px!important;gap:2px!important;padding:6px 9px!important}
+  body:not(.board-mode) .drop-icon{font-size:24px!important}
+  body:not(.board-mode) .drop strong{font-size:clamp(14px,.95vw,18px)!important;line-height:1.2!important}
+  body:not(.board-mode) .song-data strong{font-size:clamp(13px,.8vw,16px)!important;line-height:1.25!important}
+  body:not(.board-mode) .song-data small{font-size:clamp(11px,.72vw,13px)!important}
+  body:not(.board-mode) .clip-hint{font-size:clamp(11px,.75vw,14px)!important;line-height:1.35!important;margin-top:6px!important;padding:5px 8px!important}
+  body:not(.board-mode) .field-label{font-size:clamp(13px,.82vw,16px)!important;line-height:1.25!important;margin:9px 0 5px!important}
+  body:not(.board-mode) .diff{font-size:clamp(14px,.95vw,18px)!important;min-height:46px!important;line-height:1.1!important;padding:4px 0!important}
+  body:not(.board-mode) .note-mode-control{font-size:clamp(13px,.83vw,16px)!important;min-height:42px!important;margin:5px 0!important}
+  body:not(.board-mode) .note-mode-control label{font-size:inherit!important}
+  body:not(.board-mode) .note-mode-control select{font-size:clamp(13px,.82vw,16px)!important;min-height:39px!important;max-width:min(55%,220px)!important;padding:6px 7px!important}
+  body:not(.board-mode) .hint{font-size:clamp(12px,.76vw,14px)!important;line-height:1.35!important;margin-top:5px!important}
+  body:not(.board-mode) .slider-line{min-height:39px!important}
+  body:not(.board-mode) .slider-line input{min-height:38px!important}
+  body:not(.board-mode) .speed-value{font-size:clamp(18px,1.1vw,22px)!important;min-width:48px!important}
+  body:not(.board-mode) #rpSoloNameLabel{font-size:clamp(12px,.8vw,16px)!important}
+  body:not(.board-mode) #playerName{font-size:clamp(14px,.9vw,17px)!important;min-height:41px!important;padding:7px 10px!important}
+  body:not(.board-mode):not(.vs-mode) #playerName{min-height:39px!important}
+  body:not(.board-mode) .rp-advanced-trigger{font-size:clamp(13px,.85vw,16px)!important;min-height:44px!important;padding:7px 9px!important;margin-top:8px!important}
+  body:not(.board-mode) .cta-row{margin-top:10px!important;gap:7px!important}
+  body:not(.board-mode) .cta-row .cta,
+  body:not(.board-mode) .cta-row .secondary{min-height:52px!important;font-size:clamp(16px,1.1vw,21px)!important;padding:8px 10px!important}
+  body:not(.board-mode) .cta-row .secondary{min-width:48px!important}
+  body:not(.board-mode) .rank-tabs{gap:5px!important}
+  body:not(.board-mode) .rank-tab{font-size:clamp(12px,.8vw,15px)!important;min-height:44px!important}
+  body:not(.board-mode) .rank-qualification{font-size:clamp(12px,.8vw,15px)!important;line-height:1.4!important}
+  body:not(.board-mode) .rank-item{padding:8px!important;min-height:53px!important}
+  body:not(.board-mode) .rank-player{font-size:clamp(14px,.9vw,17px)!important}
+  body:not(.board-mode) .rank-score{font-size:clamp(15px,1vw,19px)!important}
+  body:not(.board-mode) .rank-page-controls button{min-height:44px!important;font-size:14px!important}
+}
+/* Reclaim unused upper band and leave the newly wider playfield fully in view. */
+body:not(.board-mode) .shell{padding:8px 10px 9px!important;max-width:none!important}
+body:not(.board-mode) .top{min-height:47px!important;height:47px!important;padding:0 5px 4px!important;gap:8px!important}
+body:not(.board-mode) .topright .status,body:not(.board-mode) .topright .nav-link{font-size:13px!important}
+body:not(.board-mode) .welcome{height:clamp(61px,8vh,82px)!important;margin-bottom:6px!important;border-radius:13px!important}
+body:not(.board-mode) .welcome .hero-plate{flex-basis:clamp(95px,9.5vw,144px)!important}
+body:not(.board-mode) .welcome .hero-character{height:clamp(61px,7.5vh,83px)!important;max-height:100%!important}
+body:not(.board-mode) .welcome-copy{padding:2px 0!important}
+body:not(.board-mode) .welcome-kicker,body:not(.board-mode) .welcome-meter,body:not(.board-mode) .welcome-copy p,body:not(.board-mode) .welcome .speech{display:none!important}
+body:not(.board-mode) .welcome h1{font-size:clamp(21px,1.55vw,30px)!important;line-height:1.2!important}
+body:not(.board-mode) .welcome h1 em{font-size:clamp(14px,1.05vw,20px)!important}
+body:not(.board-mode) .stage-head{min-height:56px!important;padding:8px 13px!important}
+body:not(.board-mode) .stage-head .stage-title{font-size:clamp(18px,1.25vw,24px)!important;line-height:1.2!important;margin:2px 0 0!important}
+body:not(.board-mode) .stage-head .eyebrow{font-size:11px!important}
+body:not(.board-mode) .stage-head .stage-sub{font-size:12px!important}
+body:not(.board-mode) .stage-chips .chip{font-size:12px!important;padding:6px 8px!important}
+body:not(.board-mode) #gameWrap{margin:5px 7px 3px!important}
+body:not(.board-mode) .stage-foot{font-size:12px!important;padding:5px 10px!important}
+/* Music titles stay to one line; a long MP3 filename must never push the Start button off screen. */
+body:not(.board-mode) .song-data strong{display:block!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+@media (min-width:761px) and (max-height:720px){
+ body:not(.board-mode) .song-data.show{max-height:23px!important;min-height:23px!important;margin-top:3px!important;padding:2px 6px!important;overflow:hidden!important}
+ body:not(.board-mode) #songName{font-size:12px!important;line-height:17px!important}
+ body:not(.board-mode) #songStats{display:none!important}
+}
+@media (min-width:761px) and (max-height:620px){
+ body:not(.board-mode) .control-column>.panel:first-child>.section-title{display:none!important}
+}
+/* Main duel HUD, independent of color coding. */
+body.vs-mode .vs-player-tag{font-size:clamp(13px,.95vw,20px)!important}
+body.vs-mode .vs-score{font-size:clamp(26px,2.3vw,47px)!important;letter-spacing:.025em!important}
+body.vs-mode .vs-meta{font-size:clamp(12px,.77vw,16px)!important;line-height:1.3!important}
+body.vs-mode .vs-hp-label,body.vs-mode .vs-fever-label{font-size:clamp(12px,.78vw,16px)!important}
+body.vs-mode .vs-hp-label small{font-size:clamp(11px,.7vw,14px)!important}
+body.vs-mode .vs-pads button{font-size:clamp(20px,2.2vw,38px)!important;min-height:48px}
+body.vs-mode .vs-pads button small{font-size:clamp(12px,.85vw,17px)!important}
+body.vs-mode .vs-pads{flex-basis:clamp(73px,16%,135px)}
+/* Whiteboard mode: enlarge the most frequently read labels, without shrinking the play area. */
+body.board-mode #stageCard .stage-title{font-size:clamp(18px,1.6vw,27px)!important}
+body.vs-mode.board-mode .vs-player-tag{font-size:clamp(15px,1.05vw,21px)!important}
+body.vs-mode.board-mode .vs-score{font-size:clamp(27px,2.45vw,48px)!important}
+body.vs-mode.board-mode .vs-meta{font-size:clamp(12px,.85vw,17px)!important}
+body.vs-mode.board-mode .vs-hp-label,body.vs-mode.board-mode .vs-fever-label{font-size:clamp(13px,.85vw,18px)!important}
+body.vs-mode.board-mode .vs-pads button{font-size:clamp(25px,2.3vw,43px)!important}
+/* Short screens: preserve one-screen action visibility, favor legibility over decorative copy. */
+@media (min-width:761px) and (max-height:820px){
+ body:not(.board-mode) .side .panel{padding:8px 11px!important}
+ body:not(.board-mode) .side .section-title{font-size:15px!important;margin-bottom:5px!important}
+ body:not(.board-mode) .vs-picker{margin:2px 0 5px!important;padding:5px 7px!important}
+ body:not(.board-mode) .vs-picker-label{font-size:12px!important;margin-bottom:3px!important}
+ body:not(.board-mode) .vs-mode-btn{min-height:42px!important;font-size:14px!important}
+ body:not(.board-mode) .vs-player-setup{margin-top:5px!important;gap:6px!important}
+ body:not(.board-mode) .vs-player-setup label{font-size:12px!important}
+ body:not(.board-mode) .vs-player-setup input{min-height:34px!important;font-size:14px!important;padding:5px 8px!important}
+ body:not(.board-mode) .drop{min-height:53px!important;padding:4px 7px!important}
+ body:not(.board-mode) .drop strong{font-size:14px!important}
+ body:not(.board-mode) .drop-icon{font-size:19px!important}
+ body:not(.board-mode) .clip-hint{font-size:11px!important;line-height:1.25!important;margin-top:4px!important;padding:3px 7px!important}
+ body:not(.board-mode) .field-label{margin:6px 0 3px!important;font-size:13px!important}
+ body:not(.board-mode) .diff{min-height:43px!important;font-size:14px!important}
+ body:not(.board-mode) .note-mode-control{min-height:35px!important;margin:3px 0!important}
+ body:not(.board-mode) .note-mode-control select{min-height:35px!important}
+ body:not(.board-mode) .slider-line{min-height:34px!important}
+ body:not(.board-mode) .slider-line input{min-height:32px!important}
+ body:not(.board-mode) .hint{font-size:11px!important;line-height:1.25!important}
+ body:not(.board-mode) .rp-advanced-trigger{min-height:44px!important;margin-top:5px!important;font-size:13px!important}
+ body:not(.board-mode) .cta-row{margin-top:6px!important}
+ body:not(.board-mode) .cta-row .cta,body:not(.board-mode) .cta-row .secondary{min-height:48px!important;font-size:16px!important}
+ body:not(.board-mode) .side-tabs{flex-basis:46px!important;height:46px!important;min-height:46px!important}
+ body:not(.board-mode) .side-tabs button{min-height:44px!important;font-size:13px!important}
+ body:not(.board-mode) .welcome{height:62px!important}
+ body:not(.board-mode) .welcome .hero-character{height:61px!important}
+}
+@media (min-width:761px) and (max-height:620px){
+ body:not(.board-mode) .top{height:40px!important;min-height:40px!important}
+ body:not(.board-mode) .welcome{height:46px!important;margin-bottom:3px!important}
+ body:not(.board-mode) .welcome .hero-character{height:44px!important}
+ body:not(.board-mode) .welcome h1{font-size:19px!important}
+ body:not(.board-mode) .welcome h1 em{font-size:13px!important}
+ body:not(.board-mode) .stage-head{min-height:43px!important;padding:4px 7px!important}
+ body:not(.board-mode) .stage-head .stage-sub{display:none!important}
+ body:not(.board-mode) .side .panel{padding:4px 7px!important}
+ body:not(.board-mode) .side .section-title{margin-bottom:3px!important;font-size:13px!important}
+ body:not(.board-mode) .vs-picker{margin:1px 0 3px!important;padding:3px 5px!important}
+ body:not(.board-mode) .vs-mode-btn{min-height:44px!important;font-size:12px!important}
+ body:not(.board-mode) .vs-picker-label{display:none!important}
+ body:not(.board-mode) .control-column>.panel:nth-child(2)>.field-label:has(+ #difficultyButtons){display:none!important}
+ body:not(.board-mode) .vs-player-setup input{min-height:27px!important;font-size:12px!important;padding:2px 6px!important}
+ body:not(.board-mode) .vs-player-setup label{font-size:11px!important}
+ body:not(.board-mode) .drop{min-height:36px!important}
+ body:not(.board-mode) .drop-icon,body:not(.board-mode) .clip-hint{display:none!important}
+ body:not(.board-mode) .drop strong{font-size:12px!important}
+ body:not(.board-mode) .field-label{font-size:11px!important;margin:3px 0 2px!important}
+ body:not(.board-mode) .diff{min-height:44px!important;font-size:12px!important}
+ body:not(.board-mode) .note-mode-control{min-height:27px!important;margin:1px 0!important;font-size:11px!important}
+ body:not(.board-mode) .note-mode-control select{min-height:28px!important;font-size:11px!important}
+ body:not(.board-mode) .slider-line{min-height:29px!important}
+ body:not(.board-mode) .slider-line input{min-height:29px!important}
+ body:not(.board-mode) .rp-advanced-trigger{min-height:44px!important;font-size:12px!important}
+ body:not(.board-mode) .control-column>.panel:nth-child(2)>.section-title{display:none!important}
+ body:not(.board-mode) .cta-row{margin-top:3px!important}
+ body:not(.board-mode) .cta-row .cta,body:not(.board-mode) .cta-row .secondary{min-height:44px!important;font-size:14px!important}
+ body:not(.board-mode) .side-tabs{flex-basis:44px!important;height:44px!important;min-height:44px!important}
+ body:not(.board-mode) .side-tabs button{min-height:44px!important;font-size:12px!important}
+}
+@media(max-width:760px){
+ body:not(.board-mode) .shell{padding:5px 7px!important}
+ body:not(.board-mode) .welcome{height:62px!important}
+ body:not(.board-mode) .welcome .hero-character{height:60px!important}
+ body:not(.board-mode) .welcome h1{font-size:17px!important}
+ body:not(.board-mode) .stage-head .stage-title{font-size:14px!important}
+ body:not(.board-mode) .mobile-tabs button{font-size:clamp(12px,3.2vw,16px)!important;min-height:44px!important}
+ body:not(.board-mode) .side .panel .section-title{font-size:15px!important}
+ body:not(.board-mode) .vs-mode-btn{font-size:13px!important;min-height:44px!important}
+ body:not(.board-mode) .diff{min-height:44px!important;font-size:13px!important}
+ body:not(.board-mode) .cta-row .cta,body:not(.board-mode) .cta-row .secondary{min-height:44px!important;font-size:15px!important}
+}
+
+@media (min-width:761px) and (min-height:621px) and (max-height:730px){
+ body:not(.board-mode) .side .panel{padding:7px 11px!important}
+}
+
 </style>
 </head>
 <body>
@@ -1098,7 +1305,7 @@ body:not(.board-mode) .cta-row .secondary{min-width:37px}
     <aside class="side" id="sidePanel" data-active-tab="setup"><nav class="side-tabs" id="sideTabs" aria-label="設定選單"><button type="button" data-tab="setup" aria-selected="true">選歌設定</button><button type="button" data-tab="ranks" aria-selected="false">排行榜</button><button type="button" data-tab="missions" aria-selected="false">挑戰／成就</button></nav>
       <section class="panel">
         <h2 class="section-title"><span class="num">01</span> 匯入喜歡的音樂</h2>
-        <section class="vs-picker" aria-label="遊玩模式設定"><div class="vs-picker-label">遊玩模式 · V13 新增</div>
+        <section class="vs-picker" aria-label="遊玩模式設定"><div class="vs-picker-label">遊玩模式 · V13.3</div>
           <div class="vs-mode-options"><button class="vs-mode-btn" type="button" data-mode="solo" aria-pressed="true">單人遊玩 1P</button><button class="vs-mode-btn" type="button" data-mode="duel" aria-pressed="false">雙人對戰 2P VS</button></div>
           <div class="vs-player-setup" id="vsNameFields" hidden><label>玩家 1（左側）<input id="vsName1" maxlength="12" value="P1" aria-label="第一位玩家暱稱"></label><label>玩家 2（右側）<input id="vsName2" maxlength="12" value="P2" aria-label="第二位玩家暱稱"></label></div>
           <p class="vs-help">兩人同一首音樂、左右獨立四軌。白板建議至少支援雙點觸控；鍵盤 P1：A/S/D/F，P2：J/K/L/;。兩人各自 FEVER、HP 與評分，歌曲最長 2 分鐘。</p>
