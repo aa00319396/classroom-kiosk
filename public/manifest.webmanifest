@@ -1,0 +1,12 @@
+{
+  "name": "監考小看板",
+  "short_name": "監考看板",
+  "description": "免登入、完全靜音、離線可用的教室監考看板。",
+  "lang": "zh-TW",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fffaf5",
+  "theme_color": "#fffaf5",
+  "icons": [ { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" } ]
+}
