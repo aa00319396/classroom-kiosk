@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
-<title>教室多功能白板 V2.5.1｜預設多人共寫版</title>
+<title>教室多功能白板 V2.6｜多人共寫效能優化版</title>
 <style>
 :root{font-family:system-ui,-apple-system,"Microsoft JhengHei","Noto Sans TC",sans-serif;color:#15263d;background:#eaf0f8;--blue:#2164cf;--border:#cdd8e7;--card:#fff}
 *{box-sizing:border-box}html,body{height:100%;width:100%;margin:0;overflow:hidden;overscroll-behavior:none}button,input,select,textarea{font:inherit}button,select{touch-action:manipulation}button{border:1px solid var(--border);background:white;color:#223853;border-radius:11px;min-height:39px;cursor:pointer;font-weight:650;user-select:none;-webkit-tap-highlight-color:transparent}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #83b5ff;outline-offset:2px}button:hover{background:#f0f5fd}button:disabled{opacity:.44;cursor:default}button.primary,.active{background:#e3eeff;border-color:#7ea8ed;color:#1657b1}.top{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fff;border-bottom:1px solid var(--border);padding:6px 12px;min-height:54px}.branding{display:flex;align-items:center;gap:10px;min-width:0}.logo{font-size:25px;background:#e8f0ff;border-radius:12px;width:39px;height:39px;display:grid;place-items:center}.brandtext{min-width:0}.brandtext strong{display:block;white-space:nowrap;font-size:18px;letter-spacing:.2px}.brandtext small{display:block;color:#677990;white-space:nowrap;font-size:11px}.headerActions,.toolbar,.controls,.foot,.toolgroup{display:flex;align-items:center;gap:6px}.headerActions{flex-wrap:nowrap}.headerActions button{white-space:nowrap;padding:0 10px;font-size:13px;min-height:37px}.app{height:100dvh;min-height:0;display:flex;flex-direction:column}.toolbar{padding:7px 10px 6px;background:#fff;flex-wrap:wrap;justify-content:center;border-bottom:1px solid var(--border);gap:5px}.tool{min-height:51px;padding:4px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:12px;min-width:58px}.tool .ico{font-size:22px;line-height:24px}.tool.current{color:white;background:#2466ce;border-color:#2466ce;box-shadow:0 2px 5px #225ab32b}.controls{background:#f8fbff;border-bottom:1px solid var(--border);padding:5px 12px;justify-content:center;flex-wrap:wrap;min-height:46px;gap:9px}.controlGroup{display:flex;align-items:center;gap:5px;white-space:nowrap;font-size:13px;font-weight:650}.swatch{width:27px;height:27px;border-radius:50%;min-height:27px;border:2px solid #e8edf4;box-shadow:0 0 0 1px #9eaec1}.swatch.selected{outline:3px solid #255caa;outline-offset:2px}.swatch{background:var(--swatch,#111827)}input[type=range]{width:98px;accent-color:#2466ce}select{background:white;border:1px solid #c4d4e6;border-radius:9px;min-height:34px;padding:0 7px;max-width:150px}.controlGroup output{width:38px;color:#52657c;font-size:12px}.checkLabel{display:flex;align-items:center;gap:4px;color:#47576c;font-size:12px}.checkLabel input{width:17px;height:17px;accent-color:#256bd0}.workspace{flex:1;min-height:0;padding:10px;display:grid;place-items:center;position:relative;overflow:hidden;background-color:#e5edf7;background-image:radial-gradient(#cfdae8 1px,transparent 1px);background-size:18px 18px}.stage{position:relative;background:white;box-shadow:0 8px 30px #21375632;outline:1px solid #ccd5e2;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}.stage canvas{width:100%;height:100%;display:block;touch-action:none;cursor:crosshair;user-select:none}.stage.select-mode canvas{cursor:default}.stage.eraser-mode canvas{cursor:cell}.foot{background:#fff;border-top:1px solid var(--border);min-height:56px;justify-content:space-between;padding:6px 12px;gap:8px}.footGroup{display:flex;align-items:center;gap:5px;white-space:nowrap}.foot button{padding:0 9px;font-size:13px}.pageInfo{font-size:13px;font-weight:700;color:#4e6181}.footerHint{font-size:12px;color:#6b7d91;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:310px}.status{position:fixed;z-index:30;bottom:68px;left:50%;transform:translateX(-50%);pointer-events:none;background:#1a2d46;color:white;border-radius:12px;box-shadow:0 7px 24px #132c4966;padding:10px 17px;font-weight:600;font-size:13px;max-width:min(90vw,600px);text-align:center;opacity:0;transition:opacity .2s}.status.show{opacity:1}.modalBackdrop{position:fixed;inset:0;background:#13253e8a;z-index:50;display:none;align-items:center;justify-content:center;padding:15px}.modalBackdrop.open{display:flex}.dialog{width:min(540px,100%);background:white;box-shadow:0 20px 55px #071b3573;border-radius:17px;padding:22px;max-height:min(88dvh,730px);overflow:auto}.dialog h2{font-size:20px;margin:0 0 8px}.dialog p,.dialog li{color:#4e6178;font-size:14px;line-height:1.7}.dialog textarea{display:block;width:100%;min-height:130px;resize:vertical;border:1px solid var(--border);border-radius:10px;padding:12px;font-size:20px}.dialog .actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}.dialog .actions button{padding:0 16px}.dialog button.emphasis{background:#2466ce;color:white;border-color:#2466ce}.dialog .fieldRow{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:14px}.dialog input[type=number]{width:84px;border:1px solid var(--border);border-radius:8px;padding:6px}.dialog kbd{padding:2px 5px;border:1px solid #bdc9d8;border-radius:4px;background:#f3f6fb}.hidden{display:none!important}
@@ -88,26 +88,36 @@ input[type=range]{width:74px}
 #colors .swatch{width:27px;height:27px;min-width:27px;min-height:27px;flex:0 0 27px;padding:0;border:2px solid #fff;box-shadow:0 0 0 1px #9eacbd}
 #colors .swatch.selected{outline:3px solid #245fc5;outline-offset:2px}
 @media(max-width:680px){#colors .swatch{width:26px;height:26px;min-width:26px;min-height:26px;flex-basis:26px}}
+/* V2.6 — incremental in-progress strokes with a separate dynamic overlay. */
+.stage #previewInkLayer{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none!important;touch-action:none;z-index:1}
+.stage #previewLayer{z-index:2}
+/* Main classroom controls: usable touch targets while keeping the lower strips scrollable. */
+.toolbar .tool{min-height:44px}
+.headerActions button,.foot button,.controls>button,.angleControls .preset{min-height:44px}
+.checkLabel{min-height:44px;display:inline-flex;align-items:center}
+#colors .swatch{min-width:44px;min-height:44px;width:44px;height:44px;flex-basis:44px}
+.controls select{min-height:40px}
+@media(max-width:680px){.toolbar .tool{min-height:44px}.headerActions button,.foot button,.controls>button{min-height:44px}.foot{min-height:94px}.checkLabel{min-height:44px}#colors .swatch{min-width:44px;min-height:44px;flex-basis:44px;width:44px;height:44px}}
 /* V2.5 — live preview is isolated from the committed drawing layer. */
 .stage #previewLayer{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none!important;touch-action:none;z-index:1}
 .groupModeLabel{font-weight:750;color:#145196}
 .pointerStatus{display:inline-flex;align-items:center;justify-content:center;min-width:70px;min-height:25px;padding:2px 7px;border:1px solid #b8ccde;background:#eef4fa;color:#365774;font-size:12px;font-weight:750;border-radius:999px;white-space:nowrap;flex-shrink:0}
 .pointerStatus.busy{background:#dbeafe;color:#174d9c;border-color:#8db3ee}
 @media(max-width:680px){.pointerStatus{font-size:10px;min-width:64px;padding:2px 4px}}
-@media print{.stage #previewLayer{display:none!important}}
+@media print{.stage #previewLayer,.stage #previewInkLayer{display:none!important}}
 </style>
 </head>
 <body>
 <div class="app">
 <header class="top">
-  <div class="branding"><div class="logo" aria-hidden="true">▣</div><div class="brandtext"><strong>教室多功能白板 <span style="color:#2164cf">V2.5.1</span></strong><small>離線教學版 · 可儲存多頁課程</small></div></div>
+  <div class="branding"><div class="logo" aria-hidden="true">▣</div><div class="brandtext"><strong>教室多功能白板 <span style="color:#2164cf">V2.6</span></strong><small>離線教學版 · 可儲存多頁課程</small></div></div>
   <div class="headerActions">
     <button id="undoBtn" title="復原（Ctrl+Z）">↶ 復原</button><button id="redoBtn" title="重做（Ctrl+Y）">↷ 重做</button>
     <button id="clearBtn" title="清除本頁物件">清空本頁</button><button id="fullBtn" title="進入或退出全螢幕">⛶ 全螢幕</button><button id="helpBtn">? 說明</button>
   </div>
 </header>
 <div class="workspace" id="workspace">
-  <div class="stage" id="stage"><canvas id="board" aria-label="可使用觸控筆或滑鼠書寫的教學白板"></canvas><canvas id="previewLayer" aria-hidden="true"></canvas></div>
+  <div class="stage" id="stage"><canvas id="board" aria-label="可使用觸控筆或滑鼠書寫的教學白板"></canvas><canvas id="previewInkLayer" aria-hidden="true"></canvas><canvas id="previewLayer" aria-hidden="true"></canvas></div>
 </div>
 <nav class="toolbar" aria-label="白板繪圖工具">
   <button class="tool" data-tool="select" title="選取、拖曳、調整大小"><span class="ico">⌖</span>選取</button>
@@ -125,9 +135,11 @@ input[type=range]{width:74px}
 </nav>
 <div class="controls" aria-label="繪圖設定">
  <div class="controlGroup" id="colors" aria-label="彩虹七色及黑色筆色"><span>筆色</span><button type="button" class="swatch selected" data-color="#111827" style="--swatch:#111827" title="黑色" aria-label="黑色" aria-pressed="true"></button><button type="button" class="swatch" data-color="#E53935" style="--swatch:#E53935" title="紅色" aria-label="紅色" aria-pressed="false"></button><button type="button" class="swatch" data-color="#F57C00" style="--swatch:#F57C00" title="橙色" aria-label="橙色" aria-pressed="false"></button><button type="button" class="swatch" data-color="#E6B800" style="--swatch:#E6B800" title="黃色" aria-label="黃色" aria-pressed="false"></button><button type="button" class="swatch" data-color="#198754" style="--swatch:#198754" title="綠色" aria-label="綠色" aria-pressed="false"></button><button type="button" class="swatch" data-color="#1967D2" style="--swatch:#1967D2" title="藍色" aria-label="藍色" aria-pressed="false"></button><button type="button" class="swatch" data-color="#3949AB" style="--swatch:#3949AB" title="靛色" aria-label="靛色" aria-pressed="false"></button><button type="button" class="swatch" data-color="#8E24AA" style="--swatch:#8E24AA" title="紫色" aria-label="紫色" aria-pressed="false"></button></div>
+ <label class="controlGroup">筆刷 <select id="brushStyle" aria-label="畫筆樣式"><option value="classic">標準</option><option value="smooth">平滑</option><option value="pressure">筆壓</option></select></label>
  <label class="controlGroup">筆畫 <input id="penSize" type="range" min="2" max="28" step="1" value="6" aria-label="畫筆粗細"><output id="penSizeOut">6px</output></label>
  <label class="controlGroup">橡皮擦 <input id="eraserSize" type="range" min="12" max="110" step="2" value="36" aria-label="橡皮擦大小"><output id="eraserSizeOut">36px</output></label>
  <label class="controlGroup">背景 <select id="background"><option value="blank">純白</option><option value="grid">方格紙</option><option value="lines">橫線紙</option><option value="tian">田字格</option><option value="mi">米字格</option><option value="coords">座標平面</option></select></label>
+ <label class="controlGroup">配色 <select id="groupColorMode" aria-label="匿名組別配色"><option value="manual">共用筆色</option><option value="auto">觸點輪替八色</option><option value="g1">匿名第1組</option><option value="g2">匿名第2組</option><option value="g3">匿名第3組</option><option value="g4">匿名第4組</option><option value="g5">匿名第5組</option><option value="g6">匿名第6組</option><option value="g7">匿名第7組</option><option value="g8">匿名第8組</option></select></label>
  <label class="checkLabel groupModeLabel" title="允許多名學生同時使用手指或觸控筆書寫；請取消『只用觸控筆』才能使用手指"><input id="groupMode" type="checkbox" checked autocomplete="off">多人共寫（預設）</label>
  <output id="pointerStatus" class="pointerStatus" aria-live="off" title="目前正在書寫的觸控點（含觸控筆），不代表設備可支援的最大點數">同時 0 指</output>
  <label class="checkLabel" title="啟用後只有觸控筆可在白板書寫；多人用手指書寫時請取消勾選"><input id="penOnly" type="checkbox" autocomplete="off">只用觸控筆</label>
@@ -143,7 +155,7 @@ input[type=range]{width:74px}
  <button type="button" class="preset" data-angle-preset="135">135°</button>
  <button type="button" class="preset" data-angle-preset="180">180°</button>
  <button type="button" class="preset" data-angle-preset="270">270°</button>
- <label class="angle-field">自訂 <input id="angleDegrees" type="number" min="0" max="360" step="1" inputmode="numeric" value="60" aria-label="角度數值（0到360度）">°</label>
+ <label class="angle-field">自訂 <input id="angleDegrees" type="number" min="0" max="360" step="0.1" inputmode="numeric" value="60" aria-label="角度數值（0到360度）">°</label>
  <label class="angle-field">模式 <select id="angleMode" aria-label="繪製角度模式"><option value="exact">精確角度</option><option value="free">自由畫角</option></select></label>
  <label class="angle-field">開口 <select id="angleDirection" aria-label="角度開口方向"><option value="cw">順時針</option><option value="ccw">逆時針</option></select></label>
  <label class="angle-check"><input id="angleLabel" type="checkbox" checked>顯示度數</label>
@@ -163,18 +175,37 @@ input[type=range]{width:74px}
 (()=>{'use strict';
 const $=id=>document.getElementById(id), BASE_W=1440,BASE_H=810,STORAGE='meiki-whiteboard-v2';
 let W=BASE_W,H=BASE_H;
-const canvas=$('board'), ctx=canvas.getContext('2d',{alpha:false}),previewLayer=$('previewLayer'),previewCtx=previewLayer.getContext('2d'),stage=$('stage'),workspace=$('workspace');
+const canvas=$('board'), ctx=canvas.getContext('2d',{alpha:false}),previewInkLayer=$('previewInkLayer'),inkCtx=previewInkLayer.getContext('2d'),previewLayer=$('previewLayer'),previewCtx=previewLayer.getContext('2d'),stage=$('stage'),workspace=$('workspace');
 let pages=[newPage()],active=0,tool='pen',color='#111827',penWidth=6,eraserSize=36,selectedId=null;
 let angleDegrees=60,angleMode='exact',angleDirection='cw',angleShowLabel=true;
+const rainbowColors=['#111827','#E53935','#F57C00','#E6B800','#198754','#1967D2','#3949AB','#8E24AA'];
+let brushStyle='classic',groupColorCursor=0,inkNeedsRebuild=true,inkSegments=[];
+const perf={incrementalSegments:0,fullInkRebuilds:0,drawFrames:0};
 const pointers=new Map(); let preview=null, hover=null, modalCallback=null, db=null, saveTimer=0,toastTimer=0,lastPenTime=-Infinity;
 let undoStack=[],redoStack=[],imageCache=new Map(),renderPending=false,baseDirty=true, projectTitle='我的教學白板';
 function uid(){return 'o'+Date.now().toString(36)+Math.random().toString(36).slice(2,10)}
 function newPage(){return {id:uid(),background:'blank',objects:[]}}
 const clone=obj=>JSON.parse(JSON.stringify(obj));
 function snapshot(){return JSON.stringify({pages,active})}
-function checkpoint(){undoStack.push(snapshot());if(undoStack.length>25)undoStack.shift();redoStack=[];updateUndoBtns()}
-function undo(){if(pointers.size){toast('仍有人書寫，請先放開再復原');return}if(!undoStack.length)return;redoStack.push(snapshot());restoreSnapshot(undoStack.pop());updateUndoBtns();scheduleSave()}
-function redo(){if(pointers.size){toast('仍有人書寫，請先放開再重做');return}if(!redoStack.length)return;undoStack.push(snapshot());restoreSnapshot(redoStack.pop());updateUndoBtns();scheduleSave()}
+function pushUndo(entry){undoStack.push(entry);if(undoStack.length>25)undoStack.shift();redoStack=[];updateUndoBtns()}
+// For new strokes and shapes store only a single object, not a JSON copy of all pages.
+// Structural edits and eraser operations retain whole-state snapshots for compatibility.
+function checkpoint(){pushUndo(snapshot())}
+function commitObject(o){pushUndo({type:'insert',pageId:page().id,index:page().objects.length,object:clone(o)});page().objects.push(o)}
+function performInsert(entry,reverse){
+ const pg=pages.find(p=>p.id===entry.pageId);if(!pg)return;
+ if(reverse){const i=pg.objects.findIndex(o=>o.id===entry.object.id);if(i>=0)pg.objects.splice(i,1)}
+ else if(!pg.objects.some(o=>o.id===entry.object.id))pg.objects.splice(Math.min(entry.index,pg.objects.length),0,clone(entry.object));
+ selectedId=null;updateSelectionUI();requestDraw()
+}
+function undo(){if(pointers.size){toast('仍有人書寫，請先放開再復原');return}if(!undoStack.length)return;
+ const entry=undoStack.pop();if(entry&&entry.type==='insert'){performInsert(entry,true);redoStack.push(entry)}
+ else{redoStack.push(snapshot());restoreSnapshot(entry)}
+ updateUndoBtns();scheduleSave()}
+function redo(){if(pointers.size){toast('仍有人書寫，請先放開再重做');return}if(!redoStack.length)return;
+ const entry=redoStack.pop();if(entry&&entry.type==='insert'){performInsert(entry,false);undoStack.push(entry)}
+ else{undoStack.push(snapshot());restoreSnapshot(entry)}
+ updateUndoBtns();scheduleSave()}
 function restoreSnapshot(s){clearActivePointers();const d=JSON.parse(s);pages=d.pages;active=d.active;selectedId=null;syncPageUI();resize()}
 function updateUndoBtns(){$('undoBtn').disabled=undoStack.length===0;$('redoBtn').disabled=redoStack.length===0}
 const page=()=>pages[active];
@@ -193,22 +224,42 @@ function resize(){const r=workspace.getBoundingClientRect();if(r.width<5||r.heig
  W=Math.max(BASE_W,Math.round(width/scale));H=Math.max(BASE_H,Math.round(height/scale));
  stage.style.width=width+'px';stage.style.height=height+'px';
  const dpr=Math.min(window.devicePixelRatio||1,2),pxw=Math.max(1,Math.round(width*dpr)),pxh=Math.max(1,Math.round(height*dpr));
- if(canvas.width!==pxw||canvas.height!==pxh||previewLayer.width!==pxw||previewLayer.height!==pxh){canvas.width=pxw;canvas.height=pxh;previewLayer.width=pxw;previewLayer.height=pxh}requestDraw()}
+ if(canvas.width!==pxw||canvas.height!==pxh||previewLayer.width!==pxw||previewLayer.height!==pxh||previewInkLayer.width!==pxw||previewInkLayer.height!==pxh){canvas.width=pxw;canvas.height=pxh;previewLayer.width=pxw;previewLayer.height=pxh;previewInkLayer.width=pxw;previewInkLayer.height=pxh;inkNeedsRebuild=true;inkSegments=[]}requestDraw()}
 // The permanent picture changes only when objects change; a finger movement
 // redraws ONLY the transparent preview layer. This keeps 20+ active strokes
 // responsive on classroom touchscreens with many existing board objects.
 function requestDraw(previewOnly=false){if(!previewOnly)baseDirty=true;if(renderPending)return;renderPending=true;requestAnimationFrame(()=>{renderPending=false;render()})}
-function render(){if(!canvas.width)return;
+function drawInkSegment(c,a,b,ink){
+ c.save();c.globalAlpha=.75;c.strokeStyle=ink.color;c.lineCap='round';c.lineJoin='round';
+ const pressure=((a.p??.5)+(b.p??.5))/2;
+ c.lineWidth=ink.width*(ink.brush==='pressure'?.42+1.38*pressure:1);
+ c.beginPath();c.moveTo(a.x,a.y);c.lineTo(b.x===a.x?b.x+.01:b.x,b.y===a.y?b.y+.01:b.y);c.stroke();c.restore();
+}
+function render(){if(!canvas.width)return;perf.drawFrames++;
  if(baseDirty){ctx.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);drawScene(ctx,page(),{selection:true,preview:false});baseDirty=false}
+ inkCtx.setTransform(previewInkLayer.width/W,0,0,previewInkLayer.height/H,0,0);
+ if(inkNeedsRebuild){perf.fullInkRebuilds++;inkCtx.clearRect(0,0,W,H);
+  for(const session of pointers.values())if(session.kind==='stroke'){inkCtx.save();inkCtx.globalAlpha=.75;drawObject(inkCtx,{t:'stroke',points:session.pts,color:session.ink.color,width:session.ink.width,brush:session.ink.brush});inkCtx.restore()}
+  inkSegments=[];inkNeedsRebuild=false;
+ }else{for(const seg of inkSegments){drawInkSegment(inkCtx,seg.a,seg.b,seg.ink);perf.incrementalSegments++}inkSegments=[]}
  previewCtx.setTransform(previewLayer.width/W,0,0,previewLayer.height/H,0,0);
  previewCtx.clearRect(0,0,W,H);
  drawPreview(previewCtx,preview);
- for(const session of pointers.values())drawPreview(previewCtx,session.preview,session.eraserSize||eraserSize);
+ for(const session of pointers.values())if(session.kind!=='stroke')drawPreview(previewCtx,session.preview,session.eraserSize||eraserSize);
 }
 function background(c,p){c.save();c.fillStyle='#fff';c.fillRect(0,0,W,H);const kind=p.background;if(kind==='blank'){c.restore();return}c.lineWidth=1;c.strokeStyle='#dce6f1';if(kind==='grid'||kind==='coords'){const step=45;c.beginPath();for(let x=0;x<=W;x+=step){c.moveTo(x,0);c.lineTo(x,H)}for(let y=0;y<=H;y+=step){c.moveTo(0,y);c.lineTo(W,y)}c.stroke();if(kind==='coords'){const ox=720,oy=405;c.strokeStyle='#829ab3';c.lineWidth=2;c.beginPath();c.moveTo(0,oy);c.lineTo(W,oy);c.moveTo(ox,0);c.lineTo(ox,H);c.stroke();c.fillStyle='#536f8e';c.font='17px system-ui';c.fillText('0',ox+10,oy+24);c.fillText('x',W-22,oy-8);c.fillText('y',ox+12,20);for(let x=ox%step;x<W;x+=step){c.beginPath();c.moveTo(x,oy-6);c.lineTo(x,oy+6);c.stroke()}for(let y=oy%step;y<H;y+=step){c.beginPath();c.moveTo(ox-6,y);c.lineTo(ox+6,y);c.stroke()}}}
  else if(kind==='lines'){c.beginPath();for(let y=75;y<=H;y+=62){c.moveTo(0,y);c.lineTo(W,y)}c.stroke()}
  else if(kind==='tian'||kind==='mi'){const s=125;c.strokeStyle='#bfd0e6';for(let x=0;x<W;x+=s){for(let y=0;y<H;y+=s){c.strokeRect(x+.5,y+.5,s,s);c.save();c.setLineDash([7,6]);c.strokeStyle='#d4dfe9';c.beginPath();c.moveTo(x+s/2,y);c.lineTo(x+s/2,y+s);c.moveTo(x,y+s/2);c.lineTo(x+s,y+s/2);if(kind==='mi'){c.moveTo(x,y);c.lineTo(x+s,y+s);c.moveTo(x+s,y);c.lineTo(x,y+s)}c.stroke();c.restore()}}}c.restore()}
-function strokeLine(c,o){const pts=o.points||[];if(!pts.length)return;c.beginPath();c.moveTo(pts[0].x,pts[0].y);if(pts.length===1){c.lineTo(pts[0].x+.01,pts[0].y+.01)}else{for(let i=1;i<pts.length-1;i++){const mid={x:(pts[i].x+pts[i+1].x)/2,y:(pts[i].y+pts[i+1].y)/2};c.quadraticCurveTo(pts[i].x,pts[i].y,mid.x,mid.y)}c.lineTo(pts[pts.length-1].x,pts[pts.length-1].y)}c.stroke()}
+function strokeLine(c,o){
+ let pts=o.points||[];if(!pts.length)return;
+ if(o.brush==='smooth'&&pts.length>=3){
+  pts=pts.map((p,i)=>{if(i===0||i===pts.length-1)return p;const a=pts[i-1],b=pts[i+1];return {...p,x:(a.x+p.x*2+b.x)/4,y:(a.y+p.y*2+b.y)/4}});
+ }
+ if(o.brush==='pressure'){
+  for(let i=0;i<pts.length;i++){const a=pts[Math.max(0,i-1)],b=pts[i];c.lineWidth=(o.width||6)*(.42+1.38*Math.max(.18,Math.min(1,b.p??.5)));c.beginPath();c.moveTo(a.x,a.y);c.lineTo(a.x===b.x?b.x+.01:b.x,a.y===b.y?b.y+.01:b.y);c.stroke()}
+  return;
+ }
+ c.beginPath();c.moveTo(pts[0].x,pts[0].y);if(pts.length===1){c.lineTo(pts[0].x+.01,pts[0].y+.01)}else{for(let i=1;i<pts.length-1;i++){const mid={x:(pts[i].x+pts[i+1].x)/2,y:(pts[i].y+pts[i+1].y)/2};c.quadraticCurveTo(pts[i].x,pts[i].y,mid.x,mid.y)}c.lineTo(pts[pts.length-1].x,pts[pts.length-1].y)}c.stroke()}
 function imageObj(src){let o=imageCache.get(src);if(o)return o;const img=new Image();o={img,ready:false};imageCache.set(src,o);img.onload=()=>{o.ready=true;requestDraw()};img.onerror=()=>{o.error=true;requestDraw()};img.src=src;return o}
 // New angle objects store exact degrees independent of pixel aspect ratio.
 // Legacy V2.2 right-angle shapes have no angleDeg and keep their former renderer.
@@ -280,7 +331,7 @@ function updateAngleSettings(){
 // independent ink snapshot, path, cursor, release and undo checkpoint.
 // The classroom display/driver/browser determines actual concurrent input.
 function updatePointerStatus(){const el=$('pointerStatus'),n=pointers.size;el.textContent=`同時 ${n} 指`;el.classList.toggle('busy',n>0);el.title=`目前 ${n} 個書寫接觸點；實際上限由觸控硬體與驅動程式決定`}
-function clearActivePointers(){for(const id of pointers.keys()){try{if(canvas.hasPointerCapture(id))canvas.releasePointerCapture(id)}catch{}}pointers.clear();updatePointerStatus();preview=null;requestDraw()}
+function clearActivePointers(){for(const id of pointers.keys()){try{if(canvas.hasPointerCapture(id))canvas.releasePointerCapture(id)}catch{}}pointers.clear();inkNeedsRebuild=true;inkSegments=[];updatePointerStatus();preview=null;requestDraw()}
 function onDown(e){
  if(e.button!==undefined&&e.button!==0)return;
  if(pointers.has(e.pointerId))return;
@@ -293,25 +344,35 @@ function onDown(e){
  e.preventDefault();const p=xy(e);hover=p;preview=null;
  if(tool==='text'){showTextModal(p,null);return}
  if(tool==='image'){$('imageFile').click();return}
- const ink={color,width:penWidth,eraserSize,angleMode,angleDegrees,angleDirection,angleShowLabel};
- const session={kind:'idle',tool,pointerType:e.pointerType,start:p,last:p,ink,eraserSize,preview:null};
+ const mode=$('groupColorMode').value;
+ const inkColor=mode==='auto'?rainbowColors[groupColorCursor++%rainbowColors.length]:mode.startsWith('g')?rainbowColors[Number(mode.slice(1))-1]:color;
+ const ink={color:inkColor,width:penWidth,brush:brushStyle,eraserSize,angleMode,angleDegrees,angleDirection,angleShowLabel};
+ const session={kind:'idle',tool,pointerType:e.pointerType,start:p,last:p,ink,eraserSize,preview:null,lastEventAt:e.timeStamp||performance.now()};
  if(tool==='select'){
   const sel=page().objects.find(o=>o.id===selectedId);
   if(sel&&pointWithinHandle(p,bounds(sel))){checkpoint();Object.assign(session,{kind:'resize',id:sel.id,original:clone(sel),b:bounds(sel)})}
   else{const o=findHit(p);selectedId=o?o.id:null;updateSelectionUI();if(o){checkpoint();Object.assign(session,{kind:'move',id:o.id,original:clone(o)})}}
  }else if(tool==='eraser'){session.kind='erase';session.pts=[p];session.preview={t:'erase-preview',...p}}
- else if(tool==='pen'||tool==='smart'){session.kind='stroke';session.pts=[p];session.preview={t:'stroke',points:[p],color:ink.color,width:ink.width}}
+ else if(tool==='pen'||tool==='smart'){session.kind='stroke';session.pts=[{...p,p:.5}];session.preview=null;inkSegments.push({a:session.pts[0],b:session.pts[0],ink})}
  else{session.kind='shape';session.preview=tool==='angle'?makeAngleShape(p,{x:p.x+1,y:p.y},ink.angleMode,ink):{t:tool,x1:p.x,y1:p.y,x2:p.x,y2:p.y,color:ink.color,width:ink.width}}
  pointers.set(e.pointerId,session);
  updatePointerStatus();
  try{canvas.setPointerCapture(e.pointerId)}catch{}
  requestDraw(true);
 }
+function pointSample(e,session){
+ const p=xy(e);if(session.kind!=='stroke')return p;
+ const now=Number(e.timeStamp)||performance.now(),dt=Math.max(1,now-session.lastEventAt);
+ const distance=Math.hypot(p.x-session.last.x,p.y-session.last.y),speed=distance/dt;
+ session.lastEventAt=Math.max(now,session.lastEventAt);
+ const detected=e.pointerType==='pen'&&Number(e.pressure)>0?Number(e.pressure):Math.max(.23,Math.min(.95,.92-speed*.18));
+ return {...p,p:Math.round(Math.max(.18,Math.min(1,detected))*1000)/1000};
+}
 function appendMove(session,p){
  session.last=p;
  if(session.kind==='move'){const o=page().objects.find(x=>x.id===session.id);if(o)moveObject(o,session.original,p.x-session.start.x,p.y-session.start.y)}
  else if(session.kind==='resize'){const o=page().objects.find(x=>x.id===session.id);if(o){const b=session.b;const sx=(p.x-b.x)/Math.max(1,b.w),sy=(p.y-b.y)/Math.max(1,b.h);scaleObject(o,session.original,{x:b.x,y:b.y},sx,sy)}}
- else if(session.kind==='stroke'){const pts=session.pts,last=pts[pts.length-1];if(Math.hypot(last.x-p.x,last.y-p.y)>1.2){pts.push(p);session.preview={t:'stroke',points:pts,color:session.ink.color,width:session.ink.width}}}
+ else if(session.kind==='stroke'){const pts=session.pts,last=pts[pts.length-1];if(Math.hypot(last.x-p.x,last.y-p.y)>1.2){pts.push(p);inkSegments.push({a:last,b:p,ink:session.ink})}}
  else if(session.kind==='shape'){if(session.tool==='angle')session.preview=makeAngleShape(session.start,p,session.ink.angleMode,session.ink);else{session.preview.x2=p.x;session.preview.y2=p.y}}
  else if(session.kind==='erase'){const pts=session.pts,last=pts[pts.length-1];if(Math.hypot(last.x-p.x,last.y-p.y)>2)pts.push(p);session.preview={t:'erase-preview',...p}}
 }
@@ -321,17 +382,17 @@ function onMove(e){
  e.preventDefault();
  // Browser-coalesced samples preserve smoother lines at high touch sampling rates.
  const events=(session.kind==='stroke'||session.kind==='erase')&&typeof e.getCoalescedEvents==='function'?(e.getCoalescedEvents()||[]):[];
- if(events.length){for(const sample of events)appendMove(session,xy(sample));appendMove(session,xy(e))}
- else appendMove(session,xy(e));
+ if(events.length){for(const sample of events)appendMove(session,pointSample(sample,session));appendMove(session,pointSample(e,session))}
+ else appendMove(session,pointSample(e,session));
  requestDraw(session.kind!=='move'&&session.kind!=='resize');
 }
 function endPointer(e,cancelled=false){
  const session=pointers.get(e.pointerId);if(!session)return;
- e.preventDefault();pointers.delete(e.pointerId);updatePointerStatus();
+ e.preventDefault();pointers.delete(e.pointerId);inkNeedsRebuild=true;inkSegments=[];updatePointerStatus();
  try{if(canvas.hasPointerCapture(e.pointerId))canvas.releasePointerCapture(e.pointerId)}catch{}
  // A noisy classroom touch driver may cancel a contact mid-line. Preserve
  // completed ink rather than silently losing the student's work.
- if(cancelled&&session.kind==='stroke'&&session.pts.length>=2)cancelled=false;
+ if(cancelled&&((session.kind==='stroke'&&session.pts.length>=2)||(session.kind==='erase'&&session.pts.length>=2)))cancelled=false;
  const p=(e.type==='pointercancel'||e.type==='lostpointercapture')?session.last:xy(e),it=session,ink=it.ink;
  if(cancelled){
   if(it.kind==='move'||it.kind==='resize'){const o=page().objects.find(x=>x.id===it.id);if(o)Object.assign(o,it.original);undoStack.pop();updateUndoBtns()}
@@ -339,13 +400,17 @@ function endPointer(e,cancelled=false){
  }
  if(it.kind==='stroke'){
   const pts=it.pts.slice();if(pts.length===1||Math.hypot(pts[pts.length-1].x-p.x,pts[pts.length-1].y-p.y)>1)pts.push(p);
-  const o={id:uid(),t:'stroke',points:pts,color:ink.color,width:ink.width};checkpoint();page().objects.push(it.tool==='smart'?smartify(o):o);
+  const o={id:uid(),t:'stroke',points:pts,color:ink.color,width:ink.width,...(ink.brush==='classic'?{}:{brush:ink.brush})};commitObject(it.tool==='smart'?smartify(o):o);
  }else if(it.kind==='shape'){
-  if(Math.hypot(it.start.x-p.x,it.start.y-p.y)>4){checkpoint();let o=it.tool==='angle'?{id:uid(),...makeAngleShape(it.start,p,ink.angleMode,ink)}:{id:uid(),t:it.tool,x1:it.start.x,y1:it.start.y,x2:p.x,y2:p.y,color:ink.color,width:ink.width};
-   if(o.t==='ellipse'&&e.shiftKey){const z=Math.max(Math.abs(o.x2-o.x1),Math.abs(o.y2-o.y1));o.x2=o.x1+Math.sign(o.x2-o.x1||1)*z;o.y2=o.y1+Math.sign(o.y2-o.y1||1)*z}page().objects.push(o)}
+  if(Math.hypot(it.start.x-p.x,it.start.y-p.y)>4){let o=it.tool==='angle'?{id:uid(),...makeAngleShape(it.start,p,ink.angleMode,ink)}:{id:uid(),t:it.tool,x1:it.start.x,y1:it.start.y,x2:p.x,y2:p.y,color:ink.color,width:ink.width};
+   if(o.t==='ellipse'&&e.shiftKey){const z=Math.max(Math.abs(o.x2-o.x1),Math.abs(o.y2-o.y1));o.x2=o.x1+Math.sign(o.x2-o.x1||1)*z;o.y2=o.y1+Math.sign(o.y2-o.y1||1)*z}commitObject(o)}
  }else if(it.kind==='erase'){eraseAt(it.pts.concat([p]),ink.eraserSize)}
  else if(it.kind==='move'||it.kind==='resize'){const o=page().objects.find(x=>x.id===it.id);if(o&&JSON.stringify(o)===JSON.stringify(it.original)){undoStack.pop();updateUndoBtns()}}
  preview=null;requestDraw();scheduleSave();updateSelectionUI();
+}
+function flushInterruptedPointers(){
+ for(const id of [...pointers.keys()])endPointer({pointerId:id,type:'pointercancel',preventDefault(){}},true);
+ if(pointers.size===0)saveLocal();
 }
 function onUp(e){endPointer(e,false)}
 function onCancel(e){endPointer(e,true)}
@@ -403,7 +468,7 @@ function dbSet(d){return new Promise(resolve=>{if(!db)return resolve(false);try{
 function dbGet(){return new Promise(resolve=>{if(!db)return resolve(null);try{let tx=db.transaction('projects','readonly');let r=tx.objectStore('projects').get(STORAGE);r.onsuccess=()=>resolve(r.result||null);r.onerror=()=>resolve(null)}catch{resolve(null)}})}
 async function saveLocal(){const obj={app:'meiki-classroom-whiteboard',version:2,title:projectTitle,pages,active};const ok=await dbSet(obj);if(!ok){try{localStorage.setItem(STORAGE,JSON.stringify(obj))}catch{ $('footerHint').textContent='自動儲存空間不足，請按「儲存專案」備份';return}}$('footerHint').textContent='已在此瀏覽器自動儲存 · 建議定期下載專案備份'}
 async function initPersistence(){db=await dbOpen();let data=await dbGet();if(!data){try{data=JSON.parse(localStorage.getItem(STORAGE)||'null')}catch{}}if(data?.version===2&&data?.app==='meiki-classroom-whiteboard'&&Array.isArray(data.pages)&&data.pages.length){pages=data.pages;active=clamp(+data.active||0,0,pages.length-1);projectTitle=String(data.title||projectTitle);toast('已還原上次白板內容')}syncPageUI();resize()}
-function help(){modalOpen('白板 V2.5 操作說明',`<p><b>全寬畫布：</b>繪圖區會貼齊視窗左右邊緣，使用等比例座標，不拉長圓形或文字；工具列位於下方。<br><b>基本書寫：</b>選擇畫筆與彩虹七色（紅橙黃綠藍靛紫）加黑色，共八色，利用「筆畫」調整粗細。橡皮擦可調半徑，支援手寫筆跡局部擦除及移除形狀。</p><p><b>智慧幾何：</b>智慧筆會把大致筆直的筆跡轉成直線、封閉橢圓轉成標準橢圓；直線、圓形、長方形、三角形與箭頭工具可精準繪圖。<br><b>多角度工具：</b>選「角度」後，可點 30°、45°、60°、90°、120°、135°、180°、270°，或自行輸入 0～360°。精確角度模式：在畫布從頂點向外拖曳以決定長度與起始方向；自由畫角模式：起始射線固定向右，拖曳決定開口角度，可切換順／逆時針。可控制是否顯示度數，使用「選取」→「編輯角度」修改既有角。圓形工具拖曳時按 Shift 可畫正圓。</p><p><b>編輯物件：</b>按「選取」，點物件拖曳移動；拖曳右下角白色控制點調整大小，文字可使用「編輯選取」修改。雙擊文字也可編輯；按 Delete 刪除選取，Ctrl+C/Ctrl+V 複製貼上。</p><p><b>多人共寫模式：</b>勾選「多人共寫」，白板會追蹤每個接觸點，讓多名學生同時寫字、畫線、畫幾何與角度；「同時 N 指」顯示目前正在書寫的接觸數量。沒有程式設定的 2、5 或 10 指限制，實際上限取決於螢幕、驅動程式和瀏覽器。不同學生當下使用同一個工具及筆色，筆跡各自獨立，換筆色不會改變已開始的線條。<br><b>手指與觸控筆：</b>要讓學生用手指共寫，請取消「只用觸控筆」。啟用多人共寫時可混合手指與觸控筆；未啟用時會優先保留手寫筆的防掌觸邏輯。多指操作是共寫，不是雙指縮放。建議 Edge 或 Chrome 全螢幕。</p><p><b>頁面與背景：</b>每頁獨立設定背景，可新增、複製、刪除、切換頁面。背景不會被橡皮擦清除。</p><p><b>下載與備份：</b>PNG 輸出目前完整頁面；多頁 PDF 匯出所有頁；「儲存專案」下載含圖像、文字、筆跡的 JSON，可「載入專案」繼續編輯。平時也會自動保存於本裝置瀏覽器（清除網站資料可能消失）。</p><p><b>快捷鍵：</b><kbd>Ctrl</kbd>+<kbd>Z</kbd> 復原、<kbd>Ctrl</kbd>+<kbd>Y</kbd> 重做、<kbd>Delete</kbd> 刪除選取、<kbd>Esc</kbd> 取消選取。</p>`,'關閉',()=>modalClose())}
+function help(){modalOpen('白板 V2.6 操作說明',`<p><b>V2.6 新功能：</b>書寫時使用增量預覽，減少多人共寫時的重繪；復原筆跡以單條物件紀錄，節省記憶體。選擇「標準／平滑／筆壓」筆刷，筆壓模式會使用觸控筆壓力，普通手指則依速度模擬。配色可選共用筆色、觸點輪替八色、匿名第1～8組；輪替配色僅辨識接觸順序，並非辨識學生身分。切換模式不更動已畫筆跡。</p><p><b>全寬畫布：</b>繪圖區會貼齊視窗左右邊緣，使用等比例座標，不拉長圓形或文字；工具列位於下方。<br><b>基本書寫：</b>選擇畫筆與彩虹七色（紅橙黃綠藍靛紫）加黑色，共八色，利用「筆畫」調整粗細。橡皮擦可調半徑，支援手寫筆跡局部擦除及移除形狀。</p><p><b>智慧幾何：</b>智慧筆會把大致筆直的筆跡轉成直線、封閉橢圓轉成標準橢圓；直線、圓形、長方形、三角形與箭頭工具可精準繪圖。<br><b>多角度工具：</b>選「角度」後，可點 30°、45°、60°、90°、120°、135°、180°、270°，或自行輸入 0～360°。精確角度模式：在畫布從頂點向外拖曳以決定長度與起始方向；自由畫角模式：起始射線固定向右，拖曳決定開口角度，可切換順／逆時針。可控制是否顯示度數，使用「選取」→「編輯角度」修改既有角。圓形工具拖曳時按 Shift 可畫正圓。</p><p><b>編輯物件：</b>按「選取」，點物件拖曳移動；拖曳右下角白色控制點調整大小，文字可使用「編輯選取」修改。雙擊文字也可編輯；按 Delete 刪除選取，Ctrl+C/Ctrl+V 複製貼上。</p><p><b>多人共寫模式：</b>勾選「多人共寫」，白板會追蹤每個接觸點，讓多名學生同時寫字、畫線、畫幾何與角度；「同時 N 指」顯示目前正在書寫的接觸數量。沒有程式設定的 2、5 或 10 指限制，實際上限取決於螢幕、驅動程式和瀏覽器。不同學生當下使用同一個工具及筆色，筆跡各自獨立，換筆色不會改變已開始的線條。<br><b>手指與觸控筆：</b>要讓學生用手指共寫，請取消「只用觸控筆」。啟用多人共寫時可混合手指與觸控筆；未啟用時會優先保留手寫筆的防掌觸邏輯。多指操作是共寫，不是雙指縮放。建議 Edge 或 Chrome 全螢幕。</p><p><b>頁面與背景：</b>每頁獨立設定背景，可新增、複製、刪除、切換頁面。背景不會被橡皮擦清除。</p><p><b>下載與備份：</b>PNG 輸出目前完整頁面；多頁 PDF 匯出所有頁；「儲存專案」下載含圖像、文字、筆跡的 JSON，可「載入專案」繼續編輯。平時也會自動保存於本裝置瀏覽器（清除網站資料可能消失）。</p><p><b>快捷鍵：</b><kbd>Ctrl</kbd>+<kbd>Z</kbd> 復原、<kbd>Ctrl</kbd>+<kbd>Y</kbd> 重做、<kbd>Delete</kbd> 刪除選取、<kbd>Esc</kbd> 取消選取。</p>`,'關閉',()=>modalClose())}
 // Button and pointer wiring
  document.querySelectorAll('[data-tool]').forEach(b=>b.addEventListener('click',()=>setTool(b.dataset.tool)));
  document.querySelectorAll('[data-color]').forEach(b=>b.addEventListener('click',()=>{color=b.dataset.color;document.querySelectorAll('[data-color]').forEach(x=>{x.classList.toggle('selected',x===b);x.setAttribute('aria-pressed',x===b?'true':'false')})}));
@@ -415,6 +480,8 @@ function help(){modalOpen('白板 V2.5 操作說明',`<p><b>全寬畫布：</b>�
  $('angleLabel').onchange=e=>{angleShowLabel=e.target.checked;updateAngleSettings()};
  updateAngleSettings();
  $('groupMode').onchange=e=>{if(pointers.size){e.target.checked=!e.target.checked;toast('請先放開書寫中的手指再切換模式');return}toast(e.target.checked?'已開啟多人共寫':'已切換為單人書寫模式')};
+ $('brushStyle').onchange=e=>{brushStyle=e.target.value;toast(brushStyle==='classic'?'標準筆刷':brushStyle==='smooth'?'已切換平滑筆刷':'已切換筆壓筆刷（手指依速度模擬壓力）')};
+ $('groupColorMode').onchange=e=>{toast(e.target.value==='auto'?'不同觸點將依序自動分色':'已切換匿名組別配色')};
  $('penSize').oninput=e=>{penWidth=+e.target.value;$('penSizeOut').textContent=penWidth+'px'};
  $('eraserSize').oninput=e=>{eraserSize=+e.target.value;$('eraserSizeOut').textContent=eraserSize+'px';requestDraw()};
  $('background').onchange=e=>{checkpoint();page().background=e.target.value;requestDraw();scheduleSave()};
@@ -430,7 +497,7 @@ function help(){modalOpen('白板 V2.5 操作說明',`<p><b>全寬畫布：</b>�
  canvas.addEventListener('pointerdown',onDown);canvas.addEventListener('pointermove',onMove);canvas.addEventListener('pointerup',onUp);canvas.addEventListener('pointercancel',onCancel);canvas.addEventListener('lostpointercapture',e=>{if(pointers.has(e.pointerId))endPointer(e,true)});canvas.addEventListener('contextmenu',e=>e.preventDefault());
  canvas.addEventListener('dblclick',e=>{if(tool!=='select')return;const o=findHit(xy(e));if(o?.t==='text'){selectedId=o.id;updateSelectionUI();showTextModal({x:o.x,y:o.y},o)}});
  let clip=null;document.addEventListener('keydown',e=>{if($('modal').classList.contains('open')){if(e.key==='Escape'){modalClose();e.preventDefault()}return}const tag=e.target?.tagName;if(['INPUT','TEXTAREA','SELECT'].includes(tag))return;if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();e.shiftKey?redo():undo()}else if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='y'){e.preventDefault();redo()}else if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='c'&&selectedId){const o=page().objects.find(x=>x.id===selectedId);if(o){clip=clone(o);e.preventDefault();toast('已複製物件')}}else if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='v'&&clip){checkpoint();const o=clone(clip);o.id=uid();moveObject(o,clone(o),35,35);page().objects.push(o);selectedId=o.id;setTool('select');selectedId=o.id;updateSelectionUI();requestDraw();scheduleSave();e.preventDefault()}else if(['Delete','Backspace'].includes(e.key)&&selectedId){deleteSelection();e.preventDefault()}else if(e.key==='Escape'){selectedId=null;updateSelectionUI();requestDraw()}});
- if('ResizeObserver' in window)new ResizeObserver(resize).observe(workspace);window.addEventListener('resize',resize);document.addEventListener('visibilitychange',()=>{if(document.hidden)saveLocal()});
+ if('ResizeObserver' in window)new ResizeObserver(resize).observe(workspace);window.addEventListener('resize',resize);window.addEventListener('blur',flushInterruptedPointers);document.addEventListener('visibilitychange',()=>{if(document.hidden)flushInterruptedPointers()});
  // Always open in multi-student mode. Only project content, not this classroom mode, is restored from storage.
  function resetClassroomMode(){
    $('groupMode').checked=true;
@@ -441,7 +508,7 @@ function help(){modalOpen('白板 V2.5 操作說明',`<p><b>全寬畫布：</b>�
  window.addEventListener('pageshow',resetClassroomMode);
  syncPageUI();resize();initPersistence();
  // Test interface: read-only public diagnostics for automated browser checks.
- window.__whiteboardV2Test={activePointers:()=>pointers.size,mode:()=>({group:$('groupMode').checked,penOnly:$('penOnly').checked}),colors:()=>[...document.querySelectorAll('[data-color]')].map(b=>({name:b.getAttribute('aria-label'),value:b.dataset.color})),virtualSize:()=>({width:W,height:H}),getState:()=>clone({pages,active,tool,selectedId,undo:undoStack.length,redo:redoStack.length}),canvasSize:()=>({width:canvas.width,height:canvas.height}),exportPDF:makePDF,renderPage:i=>makeRenderCanvas(pages[i]),getStage:()=>stage.getBoundingClientRect().toJSON(),angleGeometry:o=>angleGeometry(o),makeAngleShape:(a,b,mode)=>makeAngleShape(a,b,mode)};
+ window.__whiteboardV2Test={performance:()=>({...perf,inkPending:inkSegments.length,undoTypes:undoStack.map(v=>typeof v==='string'?'snapshot':v.type)}),activePointers:()=>pointers.size,mode:()=>({group:$('groupMode').checked,penOnly:$('penOnly').checked}),colors:()=>[...document.querySelectorAll('[data-color]')].map(b=>({name:b.getAttribute('aria-label'),value:b.dataset.color})),virtualSize:()=>({width:W,height:H}),getState:()=>clone({pages,active,tool,selectedId,undo:undoStack.length,redo:redoStack.length}),canvasSize:()=>({width:canvas.width,height:canvas.height}),exportPDF:makePDF,renderPage:i=>makeRenderCanvas(pages[i]),getStage:()=>stage.getBoundingClientRect().toJSON(),angleGeometry:o=>angleGeometry(o),makeAngleShape:(a,b,mode)=>makeAngleShape(a,b,mode)};
 })();
 </script>
 </body>
