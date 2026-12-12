@@ -3,118 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
-<title>教室多功能白板 V2.7｜面積公式與高線教學版</title>
+<title>教室多功能白板 V2.8｜清爽教學版</title>
 <style>
-:root{font-family:system-ui,-apple-system,"Microsoft JhengHei","Noto Sans TC",sans-serif;color:#15263d;background:#eaf0f8;--blue:#2164cf;--border:#cdd8e7;--card:#fff}
-*{box-sizing:border-box}html,body{height:100%;width:100%;margin:0;overflow:hidden;overscroll-behavior:none}button,input,select,textarea{font:inherit}button,select{touch-action:manipulation}button{border:1px solid var(--border);background:white;color:#223853;border-radius:11px;min-height:39px;cursor:pointer;font-weight:650;user-select:none;-webkit-tap-highlight-color:transparent}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #83b5ff;outline-offset:2px}button:hover{background:#f0f5fd}button:disabled{opacity:.44;cursor:default}button.primary,.active{background:#e3eeff;border-color:#7ea8ed;color:#1657b1}.top{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fff;border-bottom:1px solid var(--border);padding:6px 12px;min-height:54px}.branding{display:flex;align-items:center;gap:10px;min-width:0}.logo{font-size:25px;background:#e8f0ff;border-radius:12px;width:39px;height:39px;display:grid;place-items:center}.brandtext{min-width:0}.brandtext strong{display:block;white-space:nowrap;font-size:18px;letter-spacing:.2px}.brandtext small{display:block;color:#677990;white-space:nowrap;font-size:11px}.headerActions,.toolbar,.controls,.foot,.toolgroup{display:flex;align-items:center;gap:6px}.headerActions{flex-wrap:nowrap}.headerActions button{white-space:nowrap;padding:0 10px;font-size:13px;min-height:37px}.app{height:100dvh;min-height:0;display:flex;flex-direction:column}.toolbar{padding:7px 10px 6px;background:#fff;flex-wrap:wrap;justify-content:center;border-bottom:1px solid var(--border);gap:5px}.tool{min-height:51px;padding:4px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:12px;min-width:58px}.tool .ico{font-size:22px;line-height:24px}.tool.current{color:white;background:#2466ce;border-color:#2466ce;box-shadow:0 2px 5px #225ab32b}.controls{background:#f8fbff;border-bottom:1px solid var(--border);padding:5px 12px;justify-content:center;flex-wrap:wrap;min-height:46px;gap:9px}.controlGroup{display:flex;align-items:center;gap:5px;white-space:nowrap;font-size:13px;font-weight:650}.swatch{width:27px;height:27px;border-radius:50%;min-height:27px;border:2px solid #e8edf4;box-shadow:0 0 0 1px #9eaec1}.swatch.selected{outline:3px solid #255caa;outline-offset:2px}.swatch{background:var(--swatch,#111827)}input[type=range]{width:98px;accent-color:#2466ce}select{background:white;border:1px solid #c4d4e6;border-radius:9px;min-height:34px;padding:0 7px;max-width:150px}.controlGroup output{width:38px;color:#52657c;font-size:12px}.checkLabel{display:flex;align-items:center;gap:4px;color:#47576c;font-size:12px}.checkLabel input{width:17px;height:17px;accent-color:#256bd0}.workspace{flex:1;min-height:0;padding:10px;display:grid;place-items:center;position:relative;overflow:hidden;background-color:#e5edf7;background-image:radial-gradient(#cfdae8 1px,transparent 1px);background-size:18px 18px}.stage{position:relative;background:white;box-shadow:0 8px 30px #21375632;outline:1px solid #ccd5e2;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}.stage canvas{width:100%;height:100%;display:block;touch-action:none;cursor:crosshair;user-select:none}.stage.select-mode canvas{cursor:default}.stage.eraser-mode canvas{cursor:cell}.foot{background:#fff;border-top:1px solid var(--border);min-height:56px;justify-content:space-between;padding:6px 12px;gap:8px}.footGroup{display:flex;align-items:center;gap:5px;white-space:nowrap}.foot button{padding:0 9px;font-size:13px}.pageInfo{font-size:13px;font-weight:700;color:#4e6181}.footerHint{font-size:12px;color:#6b7d91;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:310px}.status{position:fixed;z-index:30;bottom:68px;left:50%;transform:translateX(-50%);pointer-events:none;background:#1a2d46;color:white;border-radius:12px;box-shadow:0 7px 24px #132c4966;padding:10px 17px;font-weight:600;font-size:13px;max-width:min(90vw,600px);text-align:center;opacity:0;transition:opacity .2s}.status.show{opacity:1}.modalBackdrop{position:fixed;inset:0;background:#13253e8a;z-index:50;display:none;align-items:center;justify-content:center;padding:15px}.modalBackdrop.open{display:flex}.dialog{width:min(540px,100%);background:white;box-shadow:0 20px 55px #071b3573;border-radius:17px;padding:22px;max-height:min(88dvh,730px);overflow:auto}.dialog h2{font-size:20px;margin:0 0 8px}.dialog p,.dialog li{color:#4e6178;font-size:14px;line-height:1.7}.dialog textarea{display:block;width:100%;min-height:130px;resize:vertical;border:1px solid var(--border);border-radius:10px;padding:12px;font-size:20px}.dialog .actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}.dialog .actions button{padding:0 16px}.dialog button.emphasis{background:#2466ce;color:white;border-color:#2466ce}.dialog .fieldRow{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:14px}.dialog input[type=number]{width:84px;border:1px solid var(--border);border-radius:8px;padding:6px}.dialog kbd{padding:2px 5px;border:1px solid #bdc9d8;border-radius:4px;background:#f3f6fb}.hidden{display:none!important}
-@media(max-width:1080px){.brandtext small{display:none}.tool{min-width:51px;padding:4px 6px}.tool .ico{font-size:20px}.headerActions button{padding:0 7px}.footerHint{display:none}.controls{gap:7px}}
-@media(max-width:680px){.top{padding:4px 6px;min-height:43px}.branding{gap:5px}.logo{font-size:20px;width:32px;height:32px}.brandtext strong{font-size:14px}.headerActions{gap:3px}.headerActions button{font-size:10px;min-height:32px;padding:0 4px}.headerActions #undoBtn,.headerActions #redoBtn{font-size:0;min-width:29px;padding:0 2px}.headerActions #undoBtn:before{content:"↶";font-size:20px}.headerActions #redoBtn:before{content:"↷";font-size:20px}.brandtext strong{font-size:12px}.brandtext strong span{display:none}.logo{display:none}.toolbar{padding:4px;gap:3px}.tool{min-width:46px;min-height:43px;font-size:10px;padding:3px 4px}.tool .ico{font-size:17px;line-height:18px}.controls{padding:4px 6px;gap:6px}.foot{min-height:74px;padding:4px 5px;flex-wrap:wrap;justify-content:center;gap:3px}.footGroup{width:100%;gap:3px;justify-content:center;flex-wrap:nowrap}.foot button{font-size:11px;min-height:30px;padding:0 5px}.pageInfo{display:none}.footGroup #prevBtn,.footGroup #nextBtn{font-size:0;min-width:29px;padding:0 3px}.footGroup #prevBtn:before{content:"‹";font-size:19px}.footGroup #nextBtn:before{content:"›";font-size:19px}.footGroup #pageSelect{max-width:79px}.controlGroup{font-size:11px}input[type=range]{width:76px}select{min-height:30px}}
+ :root{font-family:system-ui,-apple-system,"Microsoft JhengHei","Noto Sans TC",sans-serif;color:#15263d;background:#eef3f7;--blue:#155eef;--teal:#0f766e;--border:#d7e0ea;--card:#fff;--soft:#f7fafc;--soft2:#f1f5f9;--text2:#5f7288}
+*{box-sizing:border-box}html,body{height:100%;width:100%;margin:0;overflow:hidden;overscroll-behavior:none}button,input,select,textarea{font:inherit}button,select{touch-action:manipulation}button{border:1px solid var(--border);background:white;color:#223853;border-radius:12px;min-height:40px;cursor:pointer;font-weight:700;user-select:none;-webkit-tap-highlight-color:transparent;box-shadow:0 1px 2px rgba(15,23,42,.04)}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}button:hover{background:#f8fbff}button:disabled{opacity:.44;cursor:default}button.primary,.active{background:#e8f0ff;border-color:#b9cff8;color:#1146a6}.app{height:100dvh;min-height:0;display:flex;flex-direction:column}.top{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border-bottom:1px solid var(--border);padding:8px 14px;min-height:56px}.branding{display:flex;align-items:center;gap:10px;min-width:0}.logo{font-size:24px;background:#eff6ff;border-radius:12px;width:38px;height:38px;display:grid;place-items:center;color:#155eef}.brandtext{min-width:0}.brandtext strong{display:block;white-space:nowrap;font-size:18px;letter-spacing:.15px}.brandtext small{display:block;color:var(--text2);white-space:nowrap;font-size:11px}.headerActions,.toolbar,.controls,.foot,.toolgroup,.quickActions{display:flex;align-items:center;gap:6px}.headerActions{flex-wrap:nowrap}.headerActions button{white-space:nowrap;padding:0 10px;font-size:13px;min-height:38px}.workspace{flex:1;min-height:0;padding:8px;display:grid;place-items:center;position:relative;overflow:hidden;background:#edf2f7}.stage{position:relative;background:white;box-shadow:0 6px 24px rgba(15,23,42,.10);outline:1px solid #d7e0ea;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;border-radius:8px}.stage canvas{width:100%;height:100%;display:block;touch-action:none;cursor:crosshair;user-select:none}.stage.select-mode canvas{cursor:default}.stage.eraser-mode canvas{cursor:cell}.toolbar{padding:8px 10px;background:#fff;justify-content:flex-start;border-top:1px solid var(--border);border-bottom:1px solid var(--border);gap:6px;overflow-x:auto;overflow-y:hidden;flex-wrap:nowrap;scrollbar-width:thin}.tool{min-height:48px;padding:5px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;min-width:62px;flex:none;background:#fff}.tool .ico{font-size:20px;line-height:22px}.tool.current{color:#fff;background:#155eef;border-color:#155eef;box-shadow:0 4px 10px rgba(21,94,239,.18)}.tool .small,.tool .tiny{font-size:10px;font-weight:700;line-height:1.05}.controls{background:var(--soft);border-bottom:1px solid var(--border);padding:6px 10px;justify-content:flex-start;flex-wrap:nowrap;min-height:46px;gap:10px;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin}.controlGroup{display:flex;align-items:center;gap:6px;white-space:nowrap;font-size:13px;font-weight:700;padding-right:4px}.swatch{width:28px;height:28px;border-radius:50%;min-height:28px;border:2px solid #edf2f7;box-shadow:0 0 0 1px #9eaec1;flex:none}.swatch.selected{outline:3px solid #155eef;outline-offset:2px}.swatch{background:var(--swatch,#111827)}input[type=range]{width:88px;accent-color:#155eef}select{background:white;border:1px solid #cdd8e7;border-radius:10px;min-height:36px;padding:0 8px;max-width:150px}.controlGroup output{width:34px;color:var(--text2);font-size:12px}.checkLabel{display:flex;align-items:center;gap:4px;color:#47576c;font-size:12px}.checkLabel input{width:17px;height:17px;accent-color:#155eef}.angleControls{display:flex;align-items:center;gap:6px;justify-content:center;min-height:42px;padding:6px 10px;background:#fffdf6;border-bottom:1px solid #f1e4af;flex-wrap:wrap}.angleControls.hidden{display:none}.angleControls .preset{min-height:32px;padding:0 10px;border-radius:9px}.angleControls .angle-guide{font-size:12px;color:#7a6940}.geometryPanel{display:flex;gap:8px;align-items:center;min-height:44px;padding:6px 10px;background:#f7fbfa;border-bottom:1px solid #d7ebe8;white-space:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;flex-shrink:0;transition:max-height .2s ease, padding .2s ease, border-color .2s ease, opacity .2s ease}.geometryPanel.collapsed{max-height:0;min-height:0;padding:0 10px;border-bottom-color:transparent;opacity:0;pointer-events:none}.geometryPanel .groupTitle{font-size:12px;font-weight:800;color:#0f5f58}.geometryPanel button{min-height:34px;padding:0 11px;border-radius:10px;flex:none}.geometryPanel button.teal{background:#0f766e;color:#fff;border-color:#0f766e}.geometryPanel .hint{font-size:11px;color:#55726d}.geometryPanel .sep{width:1px;align-self:stretch;background:#d5e4e1;margin:0 2px}.shapeChip{display:inline-flex;align-items:center;gap:4px}.shapeChip .sym{font-weight:900;font-size:15px}.foot{background:#fff;border-top:1px solid var(--border);min-height:56px;justify-content:space-between;padding:6px 12px;gap:8px}.footGroup{display:flex;align-items:center;gap:5px;white-space:nowrap}.foot button{padding:0 9px;font-size:13px}.pageInfo{font-size:13px;font-weight:700;color:#4e6181}.footerHint{font-size:12px;color:#6b7d91;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:260px}.status{position:fixed;z-index:30;bottom:68px;left:50%;transform:translateX(-50%);pointer-events:none;background:#1a2d46;color:white;border-radius:12px;box-shadow:0 7px 24px #132c4966;padding:10px 17px;font-weight:600;font-size:13px;max-width:min(90vw,600px);text-align:center;opacity:0;transition:opacity .2s}.status.show{opacity:1}.modalBackdrop{position:fixed;inset:0;background:#13253e8a;z-index:50;display:none;align-items:center;justify-content:center;padding:15px}.modalBackdrop.open{display:flex}.dialog{width:min(540px,100%);background:white;box-shadow:0 20px 55px #071b3573;border-radius:17px;padding:22px;max-height:min(88dvh,730px);overflow:auto}.dialog h2{font-size:20px;margin:0 0 8px}.dialog p,.dialog li{color:#4e6178;font-size:14px;line-height:1.7}.dialog textarea{display:block;width:100%;min-height:130px;resize:vertical;border:1px solid var(--border);border-radius:10px;padding:12px;font-size:20px}.dialog .actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}.dialog .actions button{padding:0 16px}.dialog button.emphasis{background:#2466ce;color:white;border-color:#2466ce}.dialog .fieldRow{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:14px}.dialog input[type=number]{width:84px;border:1px solid var(--border);border-radius:8px;padding:6px}.dialog kbd{padding:2px 5px;border:1px solid #bdc9d8;border-radius:4px;background:#f3f6fb}.hidden{display:none!important}
+@media(max-width:1080px){.brandtext small{display:none}.tool{min-width:54px;padding:4px 8px}.tool .ico{font-size:19px}.headerActions button{padding:0 8px}.footerHint{display:none}}
+@media(max-width:680px){.top{padding:4px 6px;min-height:44px}.branding{gap:6px}.logo{display:none}.brandtext strong{font-size:13px}.brandtext strong span{display:none}.headerActions{gap:3px}.headerActions button{font-size:10px;min-height:32px;padding:0 5px}.headerActions #undoBtn,.headerActions #redoBtn{font-size:0;min-width:29px;padding:0 3px}.headerActions #undoBtn:before{content:"↶";font-size:18px}.headerActions #redoBtn:before{content:"↷";font-size:18px}.toolbar{padding:4px 6px;gap:4px}.tool{min-width:48px;min-height:42px;font-size:10px;padding:3px 5px}.tool .ico{font-size:16px;line-height:18px}.controls{padding:4px 6px;gap:6px}.foot{min-height:72px;padding:4px 5px;flex-wrap:wrap;justify-content:center;gap:3px}.footGroup{width:100%;gap:3px;justify-content:center;flex-wrap:nowrap}.foot button{font-size:11px;min-height:30px;padding:0 5px}.pageInfo{display:none}.footGroup #prevBtn,.footGroup #nextBtn{font-size:0;min-width:29px;padding:0 3px}.footGroup #prevBtn:before{content:"‹";font-size:19px}.footGroup #nextBtn:before{content:"›";font-size:19px}.footGroup #pageSelect{max-width:79px}.controlGroup{font-size:11px}input[type=range]{width:72px}select{min-height:30px}.geometryPanel button{min-height:31px;padding:0 9px}.geometryPanel .hint{display:none}.angleControls{padding:4px 6px;gap:5px}.angleControls .preset{min-height:29px;padding:2px 8px}.angleControls .angle-guide{display:none}}
 @media(min-width:681px) and (max-width:900px){.foot{flex-wrap:wrap;justify-content:center;gap:3px}.footGroup{justify-content:center}}
-@media(max-height:620px){.tool{min-height:43px}.toolbar{padding:4px}.workspace{padding:5px}.controls{min-height:37px;padding:3px}.foot{min-height:44px}}
+@media(max-height:620px){.tool{min-height:42px}.toolbar{padding:4px 6px}.workspace{padding:4px}.controls{min-height:38px;padding:4px 6px}.foot{min-height:44px}}
 
-/* V2.1 — compact bottom toolbars: maximize the 16:9 drawing canvas. */
-.app{height:100dvh;min-height:0;overflow:hidden}
-.top{flex:0 0 auto;min-height:43px;padding:4px 10px;gap:6px}
-.logo{width:31px;height:31px;font-size:19px;border-radius:8px}
-.brandtext strong{font-size:15px}
-.brandtext small{font-size:10px}
-.headerActions{gap:4px}
-.headerActions button{min-height:32px;padding:0 8px;font-size:12px}
-.workspace{order:1;flex:1 1 auto;min-height:0;padding:3px}
-.toolbar{order:2;flex:0 0 auto;min-height:43px;padding:4px 8px;display:flex;justify-content:center;flex-wrap:nowrap;align-items:center;gap:4px;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;overscroll-behavior-x:contain}
-.tool{flex:0 0 auto;min-height:35px;min-width:55px;padding:4px 7px;flex-direction:row;gap:4px;font-size:12px;line-height:1.1;border-radius:8px}
-.tool .ico{font-size:18px;line-height:1}
-.controls{order:3;flex:0 0 auto;min-height:37px;padding:3px 8px;display:flex;flex-wrap:nowrap;justify-content:center;align-items:center;gap:8px;overflow-x:auto;overflow-y:hidden;white-space:nowrap;scrollbar-width:thin;overscroll-behavior-x:contain}
-.controlGroup{gap:4px;font-size:12px}
-.swatch{width:23px;height:23px;min-height:23px}
-input[type=range]{width:74px}
-.controls select{min-height:30px;padding:0 5px;max-width:115px}
-.controls>button{min-height:29px;padding:0 7px;font-size:11px;border-radius:7px;flex-shrink:0}
-.checkLabel{font-size:11px}
-.checkLabel input{width:15px;height:15px}
-.foot{order:4;flex:0 0 auto;min-height:41px;padding:4px 8px;flex-wrap:nowrap;justify-content:space-between;gap:5px}
-.footGroup{gap:4px}
-.foot button{min-height:30px;padding:0 7px;font-size:11px;border-radius:7px}
-.foot select{min-height:30px}
-.pageInfo{font-size:11px}
-.footerHint{display:none}
-@media(max-width:1380px){.toolbar,.controls{justify-content:flex-start}}
-@media(max-width:680px){
- .top{min-height:39px;padding:3px 6px}
- .brandtext strong{font-size:12px}
- .headerActions button{min-height:30px;padding:0 4px;font-size:10px}
- .toolbar{min-height:39px;padding:3px 4px;gap:3px}
- .tool{min-width:46px;min-height:33px;padding:3px 5px;font-size:10px;gap:3px}
- .tool .ico{font-size:16px;line-height:1}
- .controls{min-height:35px;padding:3px 6px;gap:7px}
- .controlGroup{font-size:11px}
- input[type=range]{width:65px}
- .foot{min-height:67px;padding:3px 4px;gap:3px;flex-wrap:wrap;justify-content:center}
- .footGroup{width:100%;justify-content:center;gap:3px;flex-wrap:nowrap}
- .foot button{min-height:28px;font-size:10px;padding:0 5px}
- .foot select{min-height:28px}
- .workspace{padding:2px}
-}
-@media(max-height:620px){
- .top{min-height:35px;padding:2px 6px}
- .headerActions button{min-height:29px}
- .toolbar{min-height:34px;padding:2px 5px}
- .tool{min-height:30px}
- .controls{min-height:31px;padding:2px 6px}
- .foot{min-height:34px;padding:2px 5px}
- .foot button{min-height:27px}
-}
-
-/* V2.3 — edge-to-edge writing surface, with a dimensionally accurate virtual board. */
-.workspace{padding:0!important;display:block;background:#fff;background-image:none}
-.stage{width:100%;height:100%;outline:0;box-shadow:none;border:0;border-radius:0}
-@media(max-width:680px){.workspace{padding:0!important}}
-/* V2.3 — precise and free-form angles; visible only when the angle tool is active. */
-.angleControls{display:flex;gap:7px;align-items:center;min-height:44px;padding:5px 10px;background:#f0f7ff;border-top:1px solid #dce9f9;border-bottom:1px solid #dce9f9;white-space:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;flex-shrink:0}
-.angleControls .angle-label{font-size:12px;font-weight:800;color:#234f89}
-.angleControls .preset{min-height:31px;padding:2px 9px;flex:none;border-radius:8px;font-size:12px}
-.angleControls .preset.active{background:#2563cf;color:white;border-color:#2563cf}
-.angleControls .angle-field{display:flex;align-items:center;gap:4px;font-weight:700;font-size:12px;color:#24486b}
-.angleControls input[type=number]{width:68px;min-height:30px;padding:2px 5px;border:1px solid #a9bfdd;border-radius:7px;background:white;color:#233a58;text-align:center;font-size:14px;font-weight:700}
-.angleControls select{min-height:31px;max-width:none;font-size:12px}
-.angleControls .angle-check{font-size:12px;color:#24486b;display:flex;align-items:center;gap:3px}
-.angleControls .angle-check input{accent-color:#2365cf;width:16px;height:16px}
-.angleControls .angle-guide{font-size:11px;color:#4b6a8c}
-.geometryPanel{display:flex;gap:7px;align-items:center;min-height:44px;padding:6px 10px;background:#f5fbfa;border-top:1px solid #cfe7e3;border-bottom:1px solid #cfe7e3;white-space:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;flex-shrink:0}.geometryPanel .groupTitle{font-size:12px;font-weight:800;color:#0f5f58}.geometryPanel button{min-height:34px;padding:0 11px;border-radius:10px;flex:none}.geometryPanel button.teal{background:#0f766e;color:#fff;border-color:#0f766e}.geometryPanel .hint{font-size:11px;color:#55726d}.geometryPanel .sep{width:1px;align-self:stretch;background:#d5e4e1;margin:0 2px}.tool .small{font-size:11px;font-weight:700;display:block;line-height:1}.tool .tiny{font-size:10px;font-weight:700;display:block;line-height:1}.shapeChip{display:inline-flex;align-items:center;gap:4px}.shapeChip .sym{font-weight:900;font-size:15px}
-@media(max-width:680px){.angleControls{min-height:40px;padding:4px 6px;gap:5px}.angleControls .preset{min-height:29px;padding:2px 7px}.angleControls .angle-guide{display:none}.geometryPanel{padding:5px 6px;gap:5px}.geometryPanel button{min-height:31px;padding:0 9px}.geometryPanel .hint{display:none}}
-@media print{body{overflow:auto}.top,.toolbar,.controls,.foot,.status,.modalBackdrop{display:none!important}.app,.workspace{display:block;height:auto}.stage{width:100%!important;height:auto!important;box-shadow:none}.stage canvas{height:auto}}
-
-/* V2.4 — eight ink colors; keep the palette in the compact lower toolbar. */
-#colors{flex-shrink:0;gap:4px}
-#colors .swatch{width:27px;height:27px;min-width:27px;min-height:27px;flex:0 0 27px;padding:0;border:2px solid #fff;box-shadow:0 0 0 1px #9eacbd}
-#colors .swatch.selected{outline:3px solid #245fc5;outline-offset:2px}
-@media(max-width:680px){#colors .swatch{width:26px;height:26px;min-width:26px;min-height:26px;flex-basis:26px}}
-/* V2.6 — incremental in-progress strokes with a separate dynamic overlay. */
-.stage #previewInkLayer{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none!important;touch-action:none;z-index:1}
-.stage #previewLayer{z-index:2}
-/* Main classroom controls: usable touch targets while keeping the lower strips scrollable. */
-.toolbar .tool{min-height:44px}
-.headerActions button,.foot button,.controls>button,.angleControls .preset{min-height:44px}
-.checkLabel{min-height:44px;display:inline-flex;align-items:center}
-#colors .swatch{min-width:44px;min-height:44px;width:44px;height:44px;flex-basis:44px}
-.controls select{min-height:40px}
-@media(max-width:680px){.toolbar .tool{min-height:44px}.headerActions button,.foot button,.controls>button{min-height:44px}.foot{min-height:94px}.checkLabel{min-height:44px}#colors .swatch{min-width:44px;min-height:44px;flex-basis:44px;width:44px;height:44px}}
-/* V2.5 — live preview is isolated from the committed drawing layer. */
-.stage #previewLayer{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none!important;touch-action:none;z-index:1}
-.groupModeLabel{font-weight:750;color:#145196}
-.pointerStatus{display:inline-flex;align-items:center;justify-content:center;min-width:70px;min-height:25px;padding:2px 7px;border:1px solid #b8ccde;background:#eef4fa;color:#365774;font-size:12px;font-weight:750;border-radius:999px;white-space:nowrap;flex-shrink:0}
-.pointerStatus.busy{background:#dbeafe;color:#174d9c;border-color:#8db3ee}
-@media(max-width:680px){.pointerStatus{font-size:10px;min-width:64px;padding:2px 4px}}
-@media print{.stage #previewLayer,.stage #previewInkLayer{display:none!important}}
 </style>
 </head>
 <body>
 <div class="app">
 <header class="top">
-  <div class="branding"><div class="logo" aria-hidden="true">▣</div><div class="brandtext"><strong>教室多功能白板 <span style="color:#2164cf">V2.7</span></strong><small>面積公式與高線教學版 · 可儲存多頁課程</small></div></div>
+  <div class="branding"><div class="logo" aria-hidden="true">▣</div><div class="brandtext"><strong>教室多功能白板 <span style="color:#2164cf">V2.8</span></strong><small>清爽教學版 · 面積公式與高線工具已整合</small></div></div>
   <div class="headerActions">
     <button id="undoBtn" title="復原（Ctrl+Z）">↶ 復原</button><button id="redoBtn" title="重做（Ctrl+Y）">↷ 重做</button>
-    <button id="clearBtn" title="清除本頁物件">清空本頁</button><button id="fullBtn" title="進入或退出全螢幕">⛶ 全螢幕</button><button id="helpBtn">? 說明</button>
+    <button id="clearBtn" title="清除本頁物件">清空本頁</button><button id="teachToggleBtn" class="primary" title="顯示或隱藏教學工具">教學工具</button><button id="fullBtn" title="進入或退出全螢幕">⛶ 全螢幕</button><button id="helpBtn">? 說明</button>
   </div>
 </header>
 <div class="workspace" id="workspace">
@@ -165,23 +71,23 @@ input[type=range]{width:74px}
  <label class="angle-check"><input id="angleLabel" type="checkbox" checked>顯示度數</label>
  <span class="angle-guide" id="angleGuide">拖曳決定角的頂點、射線長度與旋轉方向</span>
 </div>
-<div class="geometryPanel" id="geometryPanel" aria-label="面積公式與高線教學快捷列">
- <span class="groupTitle">面積公式</span>
+<div class="geometryPanel collapsed" id="geometryPanel" aria-label="面積公式與高線教學快捷列">
+ <span class="groupTitle">公式</span>
  <button type="button" id="triangleFormulaBtn"><span class="shapeChip"><span class="sym">△</span><span>三角形公式</span></span></button>
  <button type="button" id="parallelogramFormulaBtn"><span class="shapeChip"><span class="sym">▱</span><span>平行四邊形公式</span></span></button>
  <button type="button" id="trapezoidFormulaBtn"><span class="shapeChip"><span class="sym">⏢</span><span>梯形公式</span></span></button>
  <span class="sep" aria-hidden="true"></span>
- <span class="groupTitle">教學範例</span>
+ <span class="groupTitle">範例</span>
  <button type="button" class="teal" id="triangleSampleBtn">插入三角形範例</button>
  <button type="button" class="teal" id="parallelogramSampleBtn">插入平行四邊形範例</button>
  <button type="button" class="teal" id="trapezoidSampleBtn">插入梯形範例</button>
- <button type="button" id="addHeightBtn">對選取圖形加入高</button>
- <span class="hint">可直接畫三角形／平行四邊形／梯形，再按「畫高」或「對選取圖形加入高」。</span>
+ <button type="button" id="addHeightBtn">加入高</button>
+ <span class="hint">可直接畫三角形／平行四邊形／梯形，再按「畫高」或「加入高」。</span>
 </div>
 <footer class="foot">
  <div class="footGroup"><button id="prevBtn" title="上一頁">‹ 上一頁</button><span class="pageInfo" id="pageInfo">第 1 / 1 頁</span><button id="nextBtn" title="下一頁">下一頁 ›</button><select id="pageSelect" aria-label="選擇頁面"></select><button id="newPageBtn" class="primary" title="新增空白頁">＋ 新增頁</button><button id="duplicatePageBtn" title="複製目前頁面">複製頁</button><button id="deletePageBtn" title="刪除目前頁面">刪除頁</button></div>
  <div class="footGroup"><button id="pngBtn" title="將目前整頁匯出為 PNG">PNG</button><button id="pdfBtn" class="primary" title="將所有頁面合成 PDF">多頁 PDF</button><button id="saveBtn" title="下載可再次編輯的 JSON 專案檔">儲存專案</button><button id="loadBtn" title="開啟之前儲存的 JSON 專案">載入專案</button></div>
- <span class="footerHint" id="footerHint">多人共寫 · 三角形／平行四邊形／梯形 · 一鍵加入高</span>
+ <span class="footerHint" id="footerHint">多人共寫 · 需要時再展開教學工具</span>
 </footer>
 </div>
 <input class="hidden" type="file" id="imageFile" accept="image/png,image/jpeg,image/webp">
@@ -201,6 +107,9 @@ let brushStyle='classic',groupColorCursor=0,inkNeedsRebuild=true,inkSegments=[];
 const perf={incrementalSegments:0,fullInkRebuilds:0,drawFrames:0};
 const pointers=new Map(); let preview=null, hover=null, modalCallback=null, db=null, saveTimer=0,toastTimer=0,lastPenTime=-Infinity;
 let undoStack=[],redoStack=[],imageCache=new Map(),renderPending=false,baseDirty=true, projectTitle='我的教學白板';
+let teachingPanelOpen=false;
+function updateTeachingPanel(){const panel=$('geometryPanel'),btn=$('teachToggleBtn');if(!panel||!btn)return;panel.classList.toggle('collapsed',!teachingPanelOpen);btn.classList.toggle('active',teachingPanelOpen);btn.textContent=teachingPanelOpen?'收合教學':'教學工具'}
+function toggleTeachingPanel(force){teachingPanelOpen=typeof force==='boolean'?force:!teachingPanelOpen;updateTeachingPanel()}
 function uid(){return 'o'+Date.now().toString(36)+Math.random().toString(36).slice(2,10)}
 function newPage(){return {id:uid(),background:'blank',objects:[]}}
 const clone=obj=>JSON.parse(JSON.stringify(obj));
@@ -501,8 +410,9 @@ function dbSet(d){return new Promise(resolve=>{if(!db)return resolve(false);try{
 function dbGet(){return new Promise(resolve=>{if(!db)return resolve(null);try{let tx=db.transaction('projects','readonly');let r=tx.objectStore('projects').get(STORAGE);r.onsuccess=()=>resolve(r.result||null);r.onerror=()=>resolve(null)}catch{resolve(null)}})}
 async function saveLocal(){const obj={app:'meiki-classroom-whiteboard',version:2,title:projectTitle,pages,active};const ok=await dbSet(obj);if(!ok){try{localStorage.setItem(STORAGE,JSON.stringify(obj))}catch{ $('footerHint').textContent='自動儲存空間不足，請按「儲存專案」備份';return}}$('footerHint').textContent='已在此瀏覽器自動儲存 · 建議定期下載專案備份'}
 async function initPersistence(){db=await dbOpen();let data=await dbGet();if(!data){try{data=JSON.parse(localStorage.getItem(STORAGE)||'null')}catch{}}if(data?.version===2&&data?.app==='meiki-classroom-whiteboard'&&Array.isArray(data.pages)&&data.pages.length){pages=data.pages;active=clamp(+data.active||0,0,pages.length-1);projectTitle=String(data.title||projectTitle);toast('已還原上次白板內容')}syncPageUI();resize()}
-function help(){modalOpen('白板 V2.7 操作說明',`<p><b>V2.7 面積教學新增：</b>加入「平行四邊形」「梯形」與「畫高」工具，並提供三種面積公式快捷按鈕、三種教學範例，以及「對選取圖形加入高」。畫高適用於三角形、平行四邊形與梯形，會以虛線和直角記號標示高度，方便講解底與高。</p><p><b>V2.6 效能優化：</b>書寫時使用增量預覽，減少多人共寫時的重繪；復原筆跡以單條物件紀錄，節省記憶體。選擇「標準／平滑／筆壓」筆刷，筆壓模式會使用觸控筆壓力，普通手指則依速度模擬。配色可選共用筆色、觸點輪替八色、匿名第1～8組；輪替配色僅辨識接觸順序，並非辨識學生身分。切換模式不更動已畫筆跡。</p><p><b>全寬畫布：</b>繪圖區會貼齊視窗左右邊緣，使用等比例座標，不拉長圓形或文字；工具列位於下方。<br><b>基本書寫：</b>選擇畫筆與彩虹七色（紅橙黃綠藍靛紫）加黑色，共八色，利用「筆畫」調整粗細。橡皮擦可調半徑，支援手寫筆跡局部擦除及移除形狀。</p><p><b>智慧幾何：</b>智慧筆會把大致筆直的筆跡轉成直線、封閉橢圓轉成標準橢圓；直線、圓形、長方形、三角形與箭頭工具可精準繪圖。<br><b>多角度工具：</b>選「角度」後，可點 30°、45°、60°、90°、120°、135°、180°、270°，或自行輸入 0～360°。精確角度模式：在畫布從頂點向外拖曳以決定長度與起始方向；自由畫角模式：起始射線固定向右，拖曳決定開口角度，可切換順／逆時針。可控制是否顯示度數，使用「選取」→「編輯角度」修改既有角。圓形工具拖曳時按 Shift 可畫正圓。</p><p><b>編輯物件：</b>按「選取」，點物件拖曳移動；拖曳右下角白色控制點調整大小，文字可使用「編輯選取」修改。雙擊文字也可編輯；按 Delete 刪除選取，Ctrl+C/Ctrl+V 複製貼上。</p><p><b>多人共寫模式：</b>勾選「多人共寫」，白板會追蹤每個接觸點，讓多名學生同時寫字、畫線、畫幾何與角度；「同時 N 指」顯示目前正在書寫的接觸數量。沒有程式設定的 2、5 或 10 指限制，實際上限取決於螢幕、驅動程式和瀏覽器。不同學生當下使用同一個工具及筆色，筆跡各自獨立，換筆色不會改變已開始的線條。<br><b>手指與觸控筆：</b>要讓學生用手指共寫，請取消「只用觸控筆」。啟用多人共寫時可混合手指與觸控筆；未啟用時會優先保留手寫筆的防掌觸邏輯。多指操作是共寫，不是雙指縮放。建議 Edge 或 Chrome 全螢幕。</p><p><b>頁面與背景：</b>每頁獨立設定背景，可新增、複製、刪除、切換頁面。背景不會被橡皮擦清除。</p><p><b>下載與備份：</b>PNG 輸出目前完整頁面；多頁 PDF 匯出所有頁；「儲存專案」下載含圖像、文字、筆跡的 JSON，可「載入專案」繼續編輯。平時也會自動保存於本裝置瀏覽器（清除網站資料可能消失）。</p><p><b>快捷鍵：</b><kbd>Ctrl</kbd>+<kbd>Z</kbd> 復原、<kbd>Ctrl</kbd>+<kbd>Y</kbd> 重做、<kbd>Delete</kbd> 刪除選取、<kbd>Esc</kbd> 取消選取。</p>`,'關閉',()=>modalClose())}
+function help(){modalOpen('白板 V2.8 操作說明',`<p><b>V2.8 介面整理：</b>教學工具改為可收合，工具列與設定列改成單列橫向卷動，預設先保留較大的畫布與較清爽的版面，需要時再展開教學工具。仍保留多人共寫、八色筆與匯出功能。</p><p><b>V2.7 面積教學新增：</b>加入「平行四邊形」「梯形」與「畫高」工具，並提供三種面積公式快捷按鈕、三種教學範例，以及「加入高」。畫高適用於三角形、平行四邊形與梯形，會以虛線和直角記號標示高度，方便講解底與高。</p><p><b>V2.6 效能優化：</b>書寫時使用增量預覽，減少多人共寫時的重繪；復原筆跡以單條物件紀錄，節省記憶體。選擇「標準／平滑／筆壓」筆刷，筆壓模式會使用觸控筆壓力，普通手指則依速度模擬。配色可選共用筆色、觸點輪替八色、匿名第1～8組；輪替配色僅辨識接觸順序，並非辨識學生身分。切換模式不更動已畫筆跡。</p><p><b>全寬畫布：</b>繪圖區會貼齊視窗左右邊緣，使用等比例座標，不拉長圓形或文字；工具列位於下方。<br><b>基本書寫：</b>選擇畫筆與彩虹七色（紅橙黃綠藍靛紫）加黑色，共八色，利用「筆畫」調整粗細。橡皮擦可調半徑，支援手寫筆跡局部擦除及移除形狀。</p><p><b>智慧幾何：</b>智慧筆會把大致筆直的筆跡轉成直線、封閉橢圓轉成標準橢圓；直線、圓形、長方形、三角形與箭頭工具可精準繪圖。<br><b>多角度工具：</b>選「角度」後，可點 30°、45°、60°、90°、120°、135°、180°、270°，或自行輸入 0～360°。精確角度模式：在畫布從頂點向外拖曳以決定長度與起始方向；自由畫角模式：起始射線固定向右，拖曳決定開口角度，可切換順／逆時針。可控制是否顯示度數，使用「選取」→「編輯角度」修改既有角。圓形工具拖曳時按 Shift 可畫正圓。</p><p><b>編輯物件：</b>按「選取」，點物件拖曳移動；拖曳右下角白色控制點調整大小，文字可使用「編輯選取」修改。雙擊文字也可編輯；按 Delete 刪除選取，Ctrl+C/Ctrl+V 複製貼上。</p><p><b>多人共寫模式：</b>勾選「多人共寫」，白板會追蹤每個接觸點，讓多名學生同時寫字、畫線、畫幾何與角度；「同時 N 指」顯示目前正在書寫的接觸數量。沒有程式設定的 2、5 或 10 指限制，實際上限取決於螢幕、驅動程式和瀏覽器。不同學生當下使用同一個工具及筆色，筆跡各自獨立，換筆色不會改變已開始的線條。<br><b>手指與觸控筆：</b>要讓學生用手指共寫，請取消「只用觸控筆」。啟用多人共寫時可混合手指與觸控筆；未啟用時會優先保留手寫筆的防掌觸邏輯。多指操作是共寫，不是雙指縮放。建議 Edge 或 Chrome 全螢幕。</p><p><b>頁面與背景：</b>每頁獨立設定背景，可新增、複製、刪除、切換頁面。背景不會被橡皮擦清除。</p><p><b>下載與備份：</b>PNG 輸出目前完整頁面；多頁 PDF 匯出所有頁；「儲存專案」下載含圖像、文字、筆跡的 JSON，可「載入專案」繼續編輯。平時也會自動保存於本裝置瀏覽器（清除網站資料可能消失）。</p><p><b>快捷鍵：</b><kbd>Ctrl</kbd>+<kbd>Z</kbd> 復原、<kbd>Ctrl</kbd>+<kbd>Y</kbd> 重做、<kbd>Delete</kbd> 刪除選取、<kbd>Esc</kbd> 取消選取。</p>`,'關閉',()=>modalClose())}
 $('triangleFormulaBtn').addEventListener('click',()=>addFormulaCard('triangle'));$('parallelogramFormulaBtn').addEventListener('click',()=>addFormulaCard('parallelogram'));$('trapezoidFormulaBtn').addEventListener('click',()=>addFormulaCard('trapezoid'));$('triangleSampleBtn').addEventListener('click',()=>insertTeachingSample('triangle'));$('parallelogramSampleBtn').addEventListener('click',()=>insertTeachingSample('parallelogram'));$('trapezoidSampleBtn').addEventListener('click',()=>insertTeachingSample('trapezoid'));$('addHeightBtn').addEventListener('click',addHeightToSelection);
+$('teachToggleBtn').addEventListener('click',()=>toggleTeachingPanel());
 // Button and pointer wiring
  document.querySelectorAll('[data-tool]').forEach(b=>b.addEventListener('click',()=>setTool(b.dataset.tool)));
  document.querySelectorAll('[data-color]').forEach(b=>b.addEventListener('click',()=>{color=b.dataset.color;document.querySelectorAll('[data-color]').forEach(x=>{x.classList.toggle('selected',x===b);x.setAttribute('aria-pressed',x===b?'true':'false')})}));
@@ -540,6 +450,7 @@ $('triangleFormulaBtn').addEventListener('click',()=>addFormulaCard('triangle'))
  }
  resetClassroomMode();
  window.addEventListener('pageshow',resetClassroomMode);
+ updateTeachingPanel();
  syncPageUI();resize();initPersistence();
  // Test interface: read-only public diagnostics for automated browser checks.
  window.__whiteboardV2Test={performance:()=>({...perf,inkPending:inkSegments.length,undoTypes:undoStack.map(v=>typeof v==='string'?'snapshot':v.type)}),activePointers:()=>pointers.size,mode:()=>({group:$('groupMode').checked,penOnly:$('penOnly').checked}),colors:()=>[...document.querySelectorAll('[data-color]')].map(b=>({name:b.getAttribute('aria-label'),value:b.dataset.color})),virtualSize:()=>({width:W,height:H}),getState:()=>clone({pages,active,tool,selectedId,undo:undoStack.length,redo:redoStack.length}),canvasSize:()=>({width:canvas.width,height:canvas.height}),exportPDF:makePDF,renderPage:i=>makeRenderCanvas(pages[i]),getStage:()=>stage.getBoundingClientRect().toJSON(),angleGeometry:o=>angleGeometry(o),makeAngleShape:(a,b,mode)=>makeAngleShape(a,b,mode)};
