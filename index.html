@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#fffaf5">
-<title>監考小看板 v3.2.4｜清晰大字・輕柔烏撒奇版</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<title>監考小看板 v3.3｜監考可靠性與顯示優化版</title>
 <style>
 :root{color-scheme:dark;--bg:#0a1424;--surface:#16253c;--surface2:#203550;--line:#38526d;--muted:#c6d5e7;--white:#f9fbff;--mint:#baf36d;--blue:#85e1ff;--amber:#ffd477;--red:#ff9a96;--shadow:0 9px 25px #0003}
 *{box-sizing:border-box}
@@ -465,12 +466,44 @@ body:not(.view-mode) .silence-chip{display:none;}
  body:not(.view-mode) .wizard-bottom button{font-size:14px;min-height:44px;padding:8px 10px;}
  body:not(.view-mode) .wizard-help{font-size:12px;}
 }
+
+/* V3.3 — teacher-only display presets, no controls added to the student view. */
+.display-options{border:1px solid #d8ccc9;background:#fffcf9;border-radius:15px;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;color:#453c42}
+.display-options .option-label{display:block;font-weight:900;font-size:17px;margin-bottom:6px}
+.display-options .option-help{font-weight:650;font-size:13px;line-height:1.5;margin:5px 0 0;color:#665d62}
+.display-options select{width:100%;min-height:48px;padding:8px 14px;font:inherit;font-size:17px;border:2px solid #77868b;color:#24272a;background:#fff;border-radius:10px}
+.display-options button{min-height:48px;font-weight:900;font-size:16px;max-width:100%;white-space:normal;text-align:left;background:#0d686f;color:#fff;border:2px solid #0d686f}
+.display-options button[aria-pressed=false]{background:#fff;border-color:#7c8a8e;color:#384b50}
+.display-options .option-status{font-size:13px;line-height:1.5;margin-top:6px;font-weight:750;color:#544951;overflow-wrap:anywhere}
+.display-options .offline-option{grid-column:1 / -1;border-top:1px solid #e5ded9;padding-top:10px}
+@media(max-width:700px){.display-options{grid-template-columns:minmax(0,1fr);padding:11px 12px;gap:13px}.display-options .offline-option{grid-column:1}}
+/* V3.3 standard keeps the V3.2.4 approved layout. Avoid enlarging the narrow mobile layout. */
+@media(min-width:681px){
+ body.view-mode[data-display-preset="large"] .period{font-size:clamp(42px,min(6.6vw,11.5vh),120px)}
+ body.view-mode[data-display-preset="large"] .subject{font-size:clamp(53px,min(8.8vw,14.8vh),154px)}
+ body.view-mode[data-display-preset="large"] .subject.long{font-size:clamp(37px,min(5.9vw,10.4vh),110px)}
+ body.view-mode[data-display-preset="large"] .subject.very-long{font-size:clamp(29px,min(4.5vw,7.9vh),81px)}
+ body.view-mode[data-display-preset="large"] .big-clock{font-size:clamp(66px,min(10.7vw,17.2vh),195px)}
+ body.view-mode[data-display-preset="large"] .big-timer{font-size:clamp(69px,min(10.8vw,18.1vh),200px)}
+ body.view-mode[data-display-preset="large"] .att-number{font-size:clamp(53px,min(7.7vw,12.7vh),135px)}
+ body.view-mode[data-display-preset="large"] .att-number.pending{font-size:clamp(29px,min(3.6vw,6.8vh),68px)}
+ body.view-mode[data-display-preset="projector"] .app{padding:clamp(20px,2vw,38px)!important;gap:clamp(10px,1vw,19px)}
+ body.view-mode[data-display-preset="projector"] .dashboard{gap:clamp(9px,1vw,17px)}
+ body.view-mode[data-display-preset="projector"] .card{padding:clamp(12px,1.15vw,23px) clamp(16px,1.3vw,27px)}
+ body.view-mode[data-display-preset="projector"] .period{font-size:clamp(35px,min(5.7vw,10vh),105px)}
+ body.view-mode[data-display-preset="projector"] .subject{font-size:clamp(45px,min(7.4vw,12.5vh),134px)}
+ body.view-mode[data-display-preset="projector"] .subject.long{font-size:clamp(33px,min(5.2vw,9vh),91px)}
+ body.view-mode[data-display-preset="projector"] .subject.very-long{font-size:clamp(26px,min(3.9vw,7vh),70px)}
+ body.view-mode[data-display-preset="projector"] .big-clock{font-size:clamp(59px,min(9.2vw,15.3vh),167px)}
+ body.view-mode[data-display-preset="projector"] .big-timer{font-size:clamp(61px,min(9.4vw,16vh),178px)}
+ body.view-mode[data-display-preset="projector"] .att-number{font-size:clamp(47px,min(6.7vw,11.4vh),119px)}
+}
 </style>
 </head>
 <body class="view-mode">
 <main class="app">
 <header>
-  <div class="brand">監考小看板 <span class="version">v3.2.4</span></div>
+  <div class="brand">監考小看板 <span class="version">v3.3</span></div>
   <div class="top-actions"><span id="topDate" class="date-now"></span><span id="modeLabel" class="mode-pill">學生觀看模式</span><button type="button" id="viewPrev" class="view-nav">◀ 上一節</button><button type="button" id="viewNext" class="view-nav btn-primary">下一節 ▶</button><button type="button" id="viewAuto" class="view-nav">自動切換：開</button><button type="button" id="modeBtn">教師設定</button><button type="button" id="fullBtn">全螢幕</button></div>
 </header>
 <section class="editor" id="editor" aria-label="教師設定">
@@ -537,8 +570,13 @@ body:not(.view-mode) .silence-chip{display:none;}
     <div class="block-head"><div><div class="block-index">05　完成設定</div><h2>確認無誤，開始監考</h2><p>全日自動開啟時，考試與休息時段會依照設定自動切換；不會播放任何聲音。</p></div></div>
     <div id="validation" role="status" aria-live="polite"></div>
     <div class="review-summary" id="scheduleSummary" aria-live="polite"></div>
+    <div class="display-options" aria-label="教師專用顯示設定">
+      <div><label class="option-label" for="displayPreset">學生看板文字大小</label><select id="displayPreset"><option value="standard">標準（保持原版）</option><option value="large">大字（白板優先）</option><option value="projector">投影安全（保留邊界）</option></select><p class="option-help">只影響學生觀看模式。手機使用安全版面，不強制放大。</p></div>
+      <div><span class="option-label">螢幕常亮</span><button type="button" id="wakeLockToggle" aria-pressed="true">啟用防休眠</button><p class="option-status" id="wakeLockStatus" role="status" aria-live="polite">進入學生畫面時將嘗試維持螢幕常亮。</p></div>
+      <div class="offline-option"><span class="option-label">離線重新開啟</span><p class="option-status" id="offlineStatus" role="status" aria-live="polite">正在確認網站離線快取；HTML 單檔本身仍可離線使用。</p></div>
+    </div>
     <div class="finish-actions"><div class="utility-actions"><button type="button" id="newDayBtn">新的一天</button><button type="button" id="csvBtn">匯出紀錄 CSV</button><button type="button" id="exportJsonBtn">備份設定 JSON</button><button type="button" id="importJsonBtn">還原備份 JSON</button><input id="importJsonInput" type="file" accept=".json,application/json" hidden></div><button type="button" id="lockBtn" class="btn-primary finish-main">完成設定・開始監考</button></div>
-    <div class="editor-note">本機自動儲存。換電腦或清除瀏覽器資料前，請先「備份設定 JSON」；備份含出缺席資料，請妥善保管。監考期間請勿關閉分頁或讓電腦休眠。</div>
+    <div class="editor-note">本機自動儲存。換電腦或清除瀏覽器資料前，請先「備份設定 JSON」；備份含出缺席資料，請妥善保管。監考期間請保持分頁開啟；螢幕常亮仍受裝置電源政策限制。</div>
   </div>
   <div class="wizard-bottom"><button type="button" id="wizardBack">◀ 上一步</button><div class="wizard-help" id="wizardHelp">設定第 1 步，共 5 步</div><button type="button" id="wizardNext" class="btn-primary">下一步 ▶</button></div>
 </section>
@@ -564,7 +602,7 @@ const minsTime=m=>`${pad(Math.floor(m/60))}:${pad(m%60)}`;
 const number=(val,def,lo,hi)=>val===''?def:(Number.isFinite(Number(val))?Math.min(hi,Math.max(lo,Math.trunc(Number(val)))):def);
 const shortDate=s=>{if(!validDate(s))return '日期未設定';const d=new Date(s+'T12:00:00');return `${s.replaceAll('-',' / ')} ${DAY[d.getDay()]}`};
 const defaultExam=(period=1,date=todayLocal())=>({id:`s${Date.now()}_${Math.random().toString(36).slice(2,8)}`,date,period,subject:period===1?'國語':'',start:'09:00',duration:50,end:'09:50',expected:24,actual:null,seats:'',confirmed:false,confirmedAt:null});
-let state={exams:[defaultExam()],selected:0,locked:true,autoAdvance:true};let wizardStep=0;let validationMessage='';let pendingAction=null;let lastAutoPhase="",lastAutoDay="";
+let state={exams:[defaultExam()],selected:0,locked:true,autoAdvance:true,keepAwake:true,displayPreset:"standard"};let wizardStep=0;let validationMessage='';let pendingAction=null;let lastAutoPhase="",lastAutoDay="";
 const inp={date:$('dateInput'),period:$('periodInput'),subject:$('subjectInput'),start:$('startInput'),duration:$('durationInput'),end:$('endInput'),expected:$('expectedInput'),actual:$('actualInput'),seats:$('seatsInput')};
 const exam=()=>state.exams[state.selected];
 
@@ -608,10 +646,10 @@ function restore(){try{
  const raw=JSON.parse(localStorage.getItem(KEY)||'null');
  if(raw&&Array.isArray(raw.exams)&&raw.exams.length){state.exams=raw.exams.slice(0,30).map((e,i)=>({
  ...defaultExam(i+1),...e,
- id:String(e.id||`saved${i}`),date:validDate(e.date)?e.date:todayLocal(),period:number(e.period,i+1,1,30),subject:String(e.subject||'').slice(0,32),start:typeof e.start==='string'?e.start:'09:00',end:typeof e.end==='string'?e.end:'09:50',duration:number(e.duration,50,1,720),expected:number(e.expected,24,0,999),actual:e.actual===null||e.actual===undefined||e.actual===''?null:number(e.actual,0,0,999),seats:typeof e.seats==='string'?e.seats.slice(0,160):'',confirmed:!!e.confirmed,confirmedAt:typeof e.confirmedAt==='string'?e.confirmedAt:null}));state.selected=number(raw.selected,0,0,state.exams.length-1);state.locked=raw.locked!==false;state.autoAdvance=raw.autoAdvance!==false;return}
+ id:String(e.id||`saved${i}`),date:validDate(e.date)?e.date:todayLocal(),period:number(e.period,i+1,1,30),subject:String(e.subject||'').slice(0,32),start:typeof e.start==='string'?e.start:'09:00',end:typeof e.end==='string'?e.end:'09:50',duration:number(e.duration,50,1,720),expected:number(e.expected,24,0,999),actual:e.actual===null||e.actual===undefined||e.actual===''?null:number(e.actual,0,0,999),seats:typeof e.seats==='string'?e.seats.slice(0,160):'',confirmed:!!e.confirmed,confirmedAt:typeof e.confirmedAt==='string'?e.confirmedAt:null}));state.selected=number(raw.selected,0,0,state.exams.length-1);state.locked=raw.locked!==false;state.autoAdvance=raw.autoAdvance!==false;state.keepAwake=raw.keepAwake!==false;state.displayPreset=["standard","large","projector"].includes(raw.displayPreset)?raw.displayPreset:"standard";return}
  const old=JSON.parse(localStorage.getItem('proctor-board-v1')||'null');
- if(old){const s=defaultExam(number(old.period,1,1,30));s.subject=String(old.subject||'國語');if(timeMins(old.start)!==null)s.start=old.start;if(timeMins(old.end)!==null)s.end=old.end;if(timeMins(s.start)!==null&&timeMins(s.end)!==null&&timeMins(s.end)>timeMins(s.start))s.duration=timeMins(s.end)-timeMins(s.start);s.expected=number(old.expected,24,0,999);s.actual=old.actual===''?null:number(old.actual,0,0,s.expected);s.confirmed=false;state={exams:[s],selected:0,locked:false,autoAdvance:true};validationMessage='已匯入 v1.0 資料，請重新確認點名。';}
- }catch(e){state={exams:[defaultExam()],selected:0,locked:false,autoAdvance:true}}}
+ if(old){const s=defaultExam(number(old.period,1,1,30));s.subject=String(old.subject||'國語');if(timeMins(old.start)!==null)s.start=old.start;if(timeMins(old.end)!==null)s.end=old.end;if(timeMins(s.start)!==null&&timeMins(s.end)!==null&&timeMins(s.end)>timeMins(s.start))s.duration=timeMins(s.end)-timeMins(s.start);s.expected=number(old.expected,24,0,999);s.actual=old.actual===''?null:number(old.actual,0,0,s.expected);s.confirmed=false;state={exams:[s],selected:0,locked:false,autoAdvance:true,keepAwake:true,displayPreset:"standard"};validationMessage='已匯入 v1.0 資料，請重新確認點名。';}
+ }catch(e){state={exams:[defaultExam()],selected:0,locked:false,autoAdvance:true,keepAwake:true,displayPreset:"standard"}}}
 function parseSeats(value,expected){const txt=String(value||'').trim();if(!txt)return {nums:[],error:''};const list=txt.split(/[\s,，、;；]+/).filter(Boolean);const nums=[];const seen=new Set();for(const s of list){if(!/^\d+$/.test(s))return {nums:[],error:`缺考座號「${s}」格式不正確`};const n=Number(s);if(!Number.isSafeInteger(n)||n<1||n>expected)return {nums:[],error:`缺考座號 ${s} 超出應到人數（有效座號為 1～${expected}）`};if(seen.has(n))return {nums:[],error:`缺考座號 ${n} 重複輸入`};seen.add(n);nums.push(n)}nums.sort((a,b)=>a-b);return {nums,error:''}}
 function attendance(e){const n=Number(e.expected);if(!Number.isInteger(n)||n<0||n>999)return{valid:false,error:'應到人數須為 0～999'};const seats=parseSeats(e.seats,n);if(seats.error)return{valid:false,error:seats.error};const actual=seats.nums.length?n-seats.nums.length:e.actual;if(actual===null||actual===undefined||actual==='')return{valid:false,error:'請輸入實到人數，或填入缺考座號'};if(!Number.isInteger(Number(actual))||Number(actual)<0||Number(actual)>n)return{valid:false,error:`實到人數不可超過應到 ${n} 人`};return{valid:true,actual:Number(actual),absent:n-Number(actual),nums:seats.nums}}
 function markChanged(){exam().confirmed=false;exam().confirmedAt=null;}
@@ -763,7 +801,7 @@ function closeModal(){$('modalShade').hidden=true;pendingAction=null}
 $('cancelModal').onclick=closeModal;$('modalShade').addEventListener('click',e=>{if(e.target===$('modalShade'))closeModal()});
 $('okModal').onclick=()=>{const action=pendingAction;closeModal();if(action)action()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('modalShade').hidden)closeModal()});
-function setLocked(locked){state.locked=locked;document.body.classList.toggle('view-mode',locked);document.documentElement.classList.toggle('teacher-scroll',!locked);if(locked){window.scrollTo(0,0)}$('modeBtn').textContent=locked?'教師設定':'回到學生畫面';if(!locked){syncEditor();showWizardStep(wizardStep);}refreshAutoLabel();lastAutoPhase='';persist();if(locked)automaticTick();}
+function setLocked(locked){state.locked=locked;document.body.classList.toggle('view-mode',locked);document.documentElement.classList.toggle('teacher-scroll',!locked);if(locked){window.scrollTo(0,0)}$('modeBtn').textContent=locked?'教師設定':'回到學生畫面';if(!locked){syncEditor();showWizardStep(wizardStep);}refreshAutoLabel();lastAutoPhase='';persist();if(locked)automaticTick();syncDisplayOptions();void refreshWakeLock();}
 
 $('modeBtn').onclick=()=>{if(state.locked){setLocked(false)}else{if(canStartMonitoring())setLocked(true)}};
 $('lockBtn').onclick=()=>{if(!canStartMonitoring())return;const pending=state.exams.filter(e=>!e.confirmed).length;if(pending){openModal('仍有節次尚未確認點名',`有 ${pending} 節考程尚未確認點名。仍可進入學生觀看模式，未確認的節次會顯示「待確認」。`,()=>setLocked(true),'仍要顯示')}else setLocked(true)};
@@ -799,7 +837,7 @@ for(const key of Object.keys(inp)){
 }
 function downloadFile(blob,name){const url=URL.createObjectURL(blob);const link=document.createElement('a');link.href=url;link.download=name;document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1500)}
 $('exportJsonBtn').onclick=()=>{
- const payload={format:'proctor-board-backup',schemaVersion:1,appVersion:'3.2.2',exportedAt:new Date().toISOString(),settings:{autoAdvance:state.autoAdvance},exams:state.exams};
+ const payload={format:'proctor-board-backup',schemaVersion:1,appVersion:'3.3',exportedAt:new Date().toISOString(),settings:{autoAdvance:state.autoAdvance,keepAwake:state.keepAwake,displayPreset:state.displayPreset},exams:state.exams};
  downloadFile(new Blob([JSON.stringify(payload,null,2)],{type:'application/json;charset=utf-8'}),`監考設定備份_${todayLocal()}.json`);
  showValidation('設定已匯出為 JSON（包含點名資料），請存放在安全位置。');
 };
@@ -817,7 +855,7 @@ $('importJsonInput').addEventListener('change',async event=>{
   clean.push({id:`import_${i}_${Date.now()}`,date:e.date,period:e.period,subject:e.subject,start:e.start,end:e.end,duration:e.duration,expected:e.expected,actual:e.actual??null,seats:e.seats,confirmed:!!e.confirmed,confirmedAt:typeof e.confirmedAt==='string'?e.confirmedAt:null});
  }
  openModal('確定還原備份？',`即將以 ${clean.length} 節備份考程取代目前所有節次與點名資料。建議先備份目前資料，還原後仍可修改設定。`,()=>{
-  state.exams=clean;state.selected=0;state.autoAdvance=raw.settings?.autoAdvance!==false;
+  state.exams=clean;state.selected=0;state.autoAdvance=raw.settings?.autoAdvance!==false;state.keepAwake=raw.settings?.keepAwake!==false;state.displayPreset=["standard","large","projector"].includes(raw.settings?.displayPreset)?raw.settings.displayPreset:"standard";syncDisplayOptions();void refreshWakeLock();
   syncEditor();renderBoard();refreshAutoLabel();persist();renderScheduleReview();showWizardStep(4);
   showValidation(`已還原 ${clean.length} 節考程；請核對完整檢查表後再開始監考。`);
  },'確認還原');
@@ -825,7 +863,80 @@ $('importJsonInput').addEventListener('change',async event=>{
 $('csvBtn').onclick=()=>{const heads=['日期','節次','科目','開始時間','結束時間','分鐘','應到','實到','缺考','缺考座號','點名狀態','確認時間'];const quote=v=>'"'+String(v??'').replaceAll('"','""')+'"';const rows=state.exams.map(e=>{const a=attendance(e),ok=e.confirmed&&a.valid;return [e.date,e.period,e.subject,e.start,e.end,e.duration,e.expected,ok?a.actual:'',ok?a.absent:'',ok?a.nums.join('、'):'',ok?'已確認':'待確認',ok?e.confirmedAt:'']});const text='\ufeff'+[heads,...rows].map(r=>r.map(quote).join(',')).join('\r\n');const blob=new Blob([text],{type:'text/csv;charset=utf-8;'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=`監考紀錄_${todayLocal()}.csv`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);showValidation('已產生監考紀錄 CSV。')};
 const fsBtn=$('fullBtn');fsBtn.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else fsBtn.textContent='使用瀏覽器全螢幕'}catch(e){fsBtn.textContent='使用瀏覽器全螢幕'}};
 document.addEventListener('fullscreenchange',()=>{fsBtn.textContent=document.fullscreenElement?'離開全螢幕':'全螢幕'});
-initTimeControls();restore();setLocked(state.locked);showWizardStep(0);syncEditor();automaticTick();renderBoard();renderSchedule();persist();setInterval(automaticTick,250);document.addEventListener('visibilitychange',()=>{if(!document.hidden)automaticTick()});
+
+// V3.3: native Screen Wake Lock. This is advisory; OS/browser policies can still allow sleep.
+let wakeLockSentinel=null, wakeLockInFlight=false;
+function syncDisplayOptions(){
+  document.body.dataset.displayPreset=state.displayPreset;
+  $('displayPreset').value=state.displayPreset;
+  const btn=$('wakeLockToggle');
+  btn.setAttribute('aria-pressed',String(state.keepAwake));
+  btn.textContent=state.keepAwake?'防休眠：開啟':'防休眠：關閉';
+}
+function reportWakeLock(message){$('wakeLockStatus').textContent=message;}
+async function releaseWakeLock(){
+  const old=wakeLockSentinel;wakeLockSentinel=null;
+  if(old){try{await old.release()}catch(e){/* Safari/Chromium may release it already */}}
+}
+async function refreshWakeLock(){
+  if(!state.keepAwake || !state.locked || document.visibilityState!=='visible'){
+    await releaseWakeLock();
+    if(!state.keepAwake)reportWakeLock('已由教師關閉；請留意裝置電源設定。');
+    else if(!state.locked)reportWakeLock('開始監考後會嘗試維持螢幕常亮。');
+    else reportWakeLock('目前分頁不在前景，返回後會重新嘗試。');
+    return;
+  }
+  if(wakeLockSentinel){reportWakeLock('螢幕常亮已啟用（受系統政策限制）。');return;}
+  if(wakeLockInFlight)return;
+  if(!navigator.wakeLock || typeof navigator.wakeLock.request!=='function'){
+    reportWakeLock('此瀏覽器不支援螢幕常亮，請調整系統電源設定。');return;
+  }
+  wakeLockInFlight=true;
+  try{
+    const sentinel=await navigator.wakeLock.request('screen');
+    if(!state.keepAwake || !state.locked || document.visibilityState!=='visible'){
+      try{await sentinel.release()}catch(e){};return;
+    }
+    wakeLockSentinel=sentinel;
+    sentinel.addEventListener('release',()=>{
+      if(wakeLockSentinel===sentinel){wakeLockSentinel=null;reportWakeLock('螢幕常亮已被系統解除；返回前景後會重新嘗試。');}
+    });
+    reportWakeLock('螢幕常亮已啟用（受系統政策限制）。');
+  }catch(err){
+    reportWakeLock('未能啟用螢幕常亮，請檢查瀏覽器權限及電源設定。');
+  }finally{wakeLockInFlight=false;}
+}
+$('displayPreset').addEventListener('change',()=>{
+  const next=$('displayPreset').value;
+  if(!['standard','large','projector'].includes(next))return;
+  state.displayPreset=next;syncDisplayOptions();persist();
+});
+$('wakeLockToggle').addEventListener('click',()=>{
+  state.keepAwake=!state.keepAwake;syncDisplayOptions();persist();void refreshWakeLock();
+});
+document.addEventListener('visibilitychange',()=>{void refreshWakeLock()});
+window.addEventListener('pagehide',()=>{void releaseWakeLock()});
+// An offline-capable hosted version; no SW registration is attempted for file://.
+async function registerOfflineCache(){
+  const status=$('offlineStatus');
+  if(location.protocol==='file:'){status.textContent='HTML 單檔可直接離線使用；網站快取僅 HTTPS 生效。';return;}
+  if(!('serviceWorker' in navigator)){
+    status.textContent='此瀏覽器不支援網站離線快取；可改用下載的 HTML 單檔。';return;
+  }
+  try{
+    const reg=await navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'});
+    // The worker precaches the static shell in its install event. Do not cache attendance data.
+    await navigator.serviceWorker.ready;
+    status.textContent='網站靜態檔已安裝離線快取；首次成功載入後可離線重新開啟。';
+    if(reg.waiting)status.textContent+=' 新版將在下次重新載入時使用。';
+  }catch(e){
+    status.textContent='網站離線快取未啟用；可使用下載的 HTML 單檔。';
+  }
+}
+window.addEventListener('online',()=>{if('serviceWorker' in navigator)void registerOfflineCache()});
+window.addEventListener('offline',()=>{$('offlineStatus').textContent='網路可能已中斷；既有考程和倒數仍於本機運作。'});
+
+initTimeControls();restore();syncDisplayOptions();setLocked(state.locked);void registerOfflineCache();showWizardStep(0);syncEditor();automaticTick();renderBoard();renderSchedule();persist();setInterval(automaticTick,250);document.addEventListener('visibilitychange',()=>{if(!document.hidden)automaticTick()});
 })();
 </script>
 </body>
